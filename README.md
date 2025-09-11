@@ -1,5 +1,6 @@
 # null-terminators
-
+# Collaborator
+# Dave Rugari
 
 
 ## Getting started
