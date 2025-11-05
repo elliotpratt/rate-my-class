@@ -1,0 +1,84 @@
+.class-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 200;
+}
+
+.class-card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.class-card-left {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.class-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.class-title {
+  font-weight: 200;
+  font-size: 1.05rem;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.class-instructor {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-top: 4px;
+}
+
+.class-tags {
+  margin-top: 4px;
+}
+
+.class-tag {
+  display: inline-block;
+  background-color: #f3f4f6;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+.class-description {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #4b5563;
+  max-width: 500px;
+  line-height: 1.4;
+}
+
+.class-card-right {
+  text-align: right;
+  min-width: 70px;
+}
+
+.class-rating {
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: #2563eb;
+  letter-spacing: 1px;
+}
+
+.class-reviews {
+  font-size: 0.8rem;
+  color: #4b5563;
+  margin-top: 2px;
+}
