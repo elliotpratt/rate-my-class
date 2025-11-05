@@ -36,12 +36,6 @@
   margin-bottom: 8px;
 }
 
-.class-instructor {
-  font-size: 0.9rem;
-  color: #4b5563;
-  margin-top: 4px;
-}
-
 .class-tags {
   margin-top: 4px;
 }
@@ -55,14 +49,6 @@
   padding: 4px 10px;
   border-radius: 8px;
   margin-right: 8px;
-}
-
-.class-description {
-  margin-top: 10px;
-  font-size: 0.9rem;
-  color: #4b5563;
-  max-width: 500px;
-  line-height: 1.4;
 }
 
 .class-card-right {

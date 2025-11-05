@@ -4,14 +4,12 @@ import './card.css';
 interface ClassCardProps {
     title: string;
     code: string;
-    instructor: string;
     department: string;
-    description: string;
     rating: number;
     reviewCount: number;
 }
 
-function ClassCard({ title, code, instructor, department, description, rating, reviewCount }: ClassCardProps) {
+function ClassCard({ title, code, department, rating, reviewCount }: ClassCardProps) {
   return (
     <div className="class-card">
       <div className="class-card-left">
@@ -19,11 +17,9 @@ function ClassCard({ title, code, instructor, department, description, rating, r
           <h3 className="class-title">
             {code} - {title}
           </h3>
-          <p className="class-instructor">{instructor}</p>
           <div className="class-tags">
             <span className="class-tag">{department}</span>
           </div>
-          <p className="class-description">{description}</p>
         </div>
       </div>
 
