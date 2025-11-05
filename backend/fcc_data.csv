@@ -1,0 +1,207 @@
+fcc_id,fcc_requirement,fcc_requirement_group,subject_course,subject_course2,course_title,has_prereqs,has_fos_restrictions,has_class_restrictions,test_transfer_perc,fr_1st_yr
+1,Scripture Engagement,Scripture Engagement,IAS110,NULL,Foundations of the Christian Liberal Arts,NULL,1,NULL,0.06,1
+2,Scripture Engagement,Scripture Engagement,BIB110,NULL,Biblical Literature I,NULL,NULL,1,0.54,1
+3,Scripture Engagement,Scripture Engagement,BIB210,NULL,Biblical Literature II,1,NULL,1,0.73,NULL
+4,Scripture Engagement,Scripture Engagement,REL313,NULL,Historical Christian Belief,1,NULL,1,0.52,NULL
+5,Scripture Engagement,Scripture Engagement,PHI413,NULL,Contemporary Christian Belief,1,NULL,1,0.38,NULL
+6,Scripture Engagement,Scripture Engagement,IAS495,NULL,Senior Seminar,NULL,NULL,1,NULL,NULL
+7,Stewardship of the Body,Stewardship of the Body,KIN100,NULL,Living Well,NULL,NULL,1,1.63,1
+8,Stewardship of the Body,Stewardship of the Body,EDU250,NULL,Elementary School Health and Physical Activity,1,1,1,NULL,NULL
+9,Stewardship of the Body,Stewardship of the Body,EXS280,NULL,Exercise Techniques for Physical Fitness,NULL,NULL,NULL,NULL,NULL
+11,Stewardship of the Body,Stewardship of the Body,KIN302,NULL,Lifeguard Training,NULL,NULL,NULL,NULL,NULL
+12,Stewardship of the Body,Stewardship of the Body,KIN307,NULL,Basic Swimming Skills,NULL,NULL,NULL,NULL,NULL
+13,Stewardship of the Body,Stewardship of the Body,KIN333,NULL,Water Safety Instructor,NULL,NULL,NULL,NULL,NULL
+14,Stewardship of the Body,Stewardship of the Body,KIN334,NULL,Lifeguard Training Instructor,NULL,NULL,NULL,NULL,NULL
+16,Aesthetic Literacy,Performing Arts,MTD131,NULL,Introduction to Performing Arts,NULL,NULL,NULL,NULL,NULL
+17,Aesthetic Literacy,Performing Arts,MUS101,NULL,Music Theory,NULL,1,NULL,0.12,NULL
+19,Aesthetic Literacy,Performing Arts,MUS132,NULL,Survey of Music History,NULL,NULL,1,0.06,NULL
+20,Aesthetic Literacy,Performing Arts,MUS149,NULL,Music Appreciation,NULL,NULL,1,0.54,NULL
+21,Aesthetic Literacy,Performing Arts,MUS201,NULL,"Computers, Technology, and Music",1,NULL,NULL,NULL,NULL
+22,Aesthetic Literacy,Performing Arts,MUS210,MUS310_,Ensemble,NULL,NULL,1,0.06,NULL
+23,Aesthetic Literacy,Performing Arts,MUS234,NULL,Songwriting,NULL,NULL,NULL,NULL,NULL
+24,Aesthetic Literacy,Performing Arts,MUS240,MUS340,Taylor University Chorale,NULL,NULL,1,0.08,NULL
+25,Aesthetic Literacy,Performing Arts,MUS243,MUS343,Music and World Cultures,NULL,NULL,1,NULL,NULL
+26,Aesthetic Literacy,Performing Arts,MUS245,NULL,Foundations of Worship Arts,NULL,NULL,NULL,NULL,NULL
+27,Aesthetic Literacy,Performing Arts,MUS280,MUS380,Wind Ensemble,NULL,NULL,1,NULL,NULL
+28,Aesthetic Literacy,Performing Arts,MUS290,MUS390,Symphony Orchestra,NULL,NULL,1,NULL,NULL
+29,Aesthetic Literacy,Performing Arts,THR112,NULL,Performing Literature,NULL,NULL,NULL,NULL,NULL
+30,Aesthetic Literacy,Performing Arts,THR130,NULL,Theatre History I,NULL,NULL,1,NULL,NULL
+31,Aesthetic Literacy,Performing Arts,THR230,NULL,Theatre History II,NULL,NULL,NULL,NULL,NULL
+32,Aesthetic Literacy,Performing Arts,THR240,NULL,Acting Methods and Theories,NULL,NULL,1,NULL,NULL
+33,Aesthetic Literacy,Performing Arts,THR241,NULL,Stagecraft and Design,NULL,NULL,NULL,NULL,NULL
+34,Aesthetic Literacy,Performing Arts,THR362,NULL,Conversations about Theatre and Theology,NULL,NULL,NULL,NULL,NULL
+35,Aesthetic Literacy,Fine Arts,ART172,NULL,Art Appreciation,NULL,NULL,1,0.37,NULL
+36,Aesthetic Literacy,Fine Arts,ART230,NULL,Art and Life,NULL,1,1,NULL,NULL
+38,Aesthetic Literacy,Fine Arts,ART261,NULL,Foundations of Photography,1,1,1,NULL,NULL
+39,Aesthetic Literacy,Fine Arts,ART316,NULL,Asian Art History,NULL,1,1,NULL,NULL
+40,Aesthetic Literacy,Fine Arts,ART317,NULL,History of Photography,NULL,NULL,NULL,NULL,NULL
+41,Aesthetic Literacy,Fine Arts,ART413,NULL,Contemporary Art,NULL,NULL,NULL,NULL,NULL
+42,Aesthetic Literacy,Fine Arts,FMA215,NULL,Audio Production,NULL,1,1,NULL,NULL
+43,Aesthetic Literacy,Fine Arts,FMA220,NULL,Film and Video Production,1,1,1,0.06,NULL
+44,Aesthetic Literacy,Fine Arts,JRN332,NULL,Layout and Design,NULL,1,1,NULL,NULL
+45,Aesthetic Literacy,Integrative Arts Experience,FMA358,NULL,Sundance Study Trip,NULL,NULL,NULL,NULL,NULL
+46,Aesthetic Literacy,Integrative Arts Experience,HUM120,HUM320,Survey of 20th Century Music and Art,NULL,NULL,NULL,NULL,NULL
+47,Aesthetic Literacy,Integrative Arts Experience,HUM330,NULL,Arts and Ideas,NULL,1,NULL,NULL,NULL
+48,Aesthetic Literacy,Integrative Arts Experience,PHI342,NULL,Aesthetics,NULL,NULL,NULL,NULL,NULL
+49,Speaking,Speaking,CAC160,NULL,Integrative Communication,NULL,1,1,2.55,1
+50,Speaking,Speaking,COM210,NULL,Public Speaking,NULL,NULL,1,16.77,NULL
+51,Writing,Writing,ENG110,NULL,College Composition,NULL,NULL,1,40.98,1
+52,Writing,Writing,ENG111,NULL,College Composition w/ Support,NULL,NULL,NULL,NULL,1
+53,Literature,Literature,ENG230,NULL,World Literature,NULL,1,1,1.91,NULL
+54,Literature,Literature,ENG240,NULL,American Literature,NULL,1,1,0.66,NULL
+55,Literature,Literature,ENG250,NULL,British Literature,NULL,NULL,1,0.52,NULL
+56,Literature,Literature,THR112,NULL,Performing Literature,NULL,NULL,NULL,NULL,NULL
+57,Social Science,Civic Engagement,ANT200,NULL,Cultural Anthropology,NULL,NULL,1,0.58,NULL
+58,Social Science,Civic Engagement,ANT280,NULL,"Anthropology of Study Abroad, Short-term Mission, and Tourism",NULL,NULL,NULL,NULL,NULL
+59,Social Science,Civic Engagement,ECO201,NULL,Principles of Microeconomics,1,1,1,1.94,NULL
+60,Social Science,Civic Engagement,ECO202,NULL,Principles of Macroeconomics,1,1,1,1.98,NULL
+61,Social Science,Civic Engagement,EDU384,NULL,Perspectives of Diversity,1,NULL,1,NULL,NULL
+62,Social Science,Civic Engagement,FIN194,NULL,Personal Finance,NULL,1,1,1.48,NULL
+63,Social Science,Civic Engagement,OVC110,NULL,Intro. to Working w/ Orphans and Vulnerable Children,NULL,NULL,1,NULL,NULL
+64,Social Science,Civic Engagement,PBH100,NULL,Introduction to Public Heath,NULL,NULL,NULL,NULL,NULL
+65,Social Science,Civic Engagement,PBH110,NULL,Global Health,NULL,NULL,NULL,NULL,NULL
+66,Social Science,Civic Engagement,PBH346,NULL,Community Health Education,NULL,NULL,NULL,NULL,NULL
+67,Social Science,Civic Engagement,PHI121,NULL,Society and Philosophy,NULL,NULL,NULL,0.2,NULL
+68,Social Science,Civic Engagement,POS100,NULL,American Politics,NULL,NULL,1,12.2,NULL
+69,Social Science,Civic Engagement,POS150,NULL,World Politics,NULL,1,1,0.12,NULL
+70,Social Science,Civic Engagement,POS229,HIS229,"Power, Liberty, and Virtue",NULL,NULL,1,NULL,NULL
+71,Social Science,Civic Engagement,POS331,NULL,Public Policy,NULL,NULL,NULL,NULL,NULL
+72,Social Science,Civic Engagement,PPE213,NULL,International Political Economy,NULL,NULL,NULL,NULL,NULL
+73,Social Science,Civic Engagement,SOC100,NULL,Introduction to Sociology,NULL,NULL,NULL,4.85,NULL
+74,Social Science,Civic Engagement,SOC110,NULL,Introduction to Global Studies,NULL,NULL,1,NULL,NULL
+75,Social Science,Civic Engagement,SOC210,NULL,Contemporary Social Issues,NULL,NULL,NULL,0,NULL
+76,Social Science,Civic Engagement,SOC220,NULL,Ethnic and Minority Issues,NULL,NULL,1,0,NULL
+77,Social Science,Civic Engagement,SOC315,NULL,Social Inequality and Stratification,NULL,NULL,NULL,NULL,NULL
+78,Social Science,Civic Engagement,SOC410,NULL,Community and Urban Affairs,NULL,NULL,1,NULL,NULL
+79,Social Science,Civic Engagement,SWK200,NULL,Explorations in Social Work,NULL,1,1,0.06,NULL
+80,Social Science,Civic Engagement,SWK320,NULL,Unleashing the Oppressed,NULL,NULL,1,NULL,NULL
+81,Social Science,General Social Science,GBS130,NULL,Introduction to Global Studies,NULL,NULL,NULL,NULL,NULL
+82,Social Science,General Social Science,GBS325,NULL,Peace and Conflict: Peacebuilding and Reconciliation,NULL,NULL,1,NULL,NULL
+83,Social Science,General Social Science,GEO220,NULL,Regional Geography,NULL,NULL,1,1.92,NULL
+85,Social Science,General Social Science,HIS321,POS321,Modern Middle East,NULL,NULL,1,NULL,NULL
+86,Social Science,General Social Science,OVC220,NULL,Violence Against Children,NULL,NULL,1,NULL,NULL
+87,Social Science,General Social Science,POS222,NULL,Comparative Politics,NULL,NULL,NULL,0.14,NULL
+88,Social Science,General Social Science,POS312,NULL,Political Behavior,NULL,NULL,1,NULL,NULL
+89,Social Science,General Social Science,PSY100,NULL,Introductory Psychology,NULL,NULL,1,0.06,NULL
+90,Social Science,General Social Science,PSY240,NULL,Child Psychology,NULL,NULL,1,0.34,NULL
+91,Social Science,General Social Science,PSY250,NULL,Life Span Development,NULL,NULL,1,0.37,NULL
+92,Social Science,General Social Science,PSY340,NULL,Adolescent Psychology,NULL,NULL,1,NULL,NULL
+93,Social Science,General Social Science,PSY350,NULL,Child and Adolescent Psychology,NULL,NULL,NULL,0,NULL
+94,Social Science,General Social Science,SOC310,NULL,Religion and Society,NULL,NULL,NULL,NULL,NULL
+95,Social Science,General Social Science,SOC330,NULL,Social Change and Social Movements,NULL,NULL,NULL,NULL,NULL
+96,Social Science,General Social Science,SOC361,NULL,History of Social Thought,NULL,NULL,NULL,NULL,NULL
+97,Social Science,General Social Science,SOC381,NULL,Marriage and Family Systems,NULL,NULL,NULL,NULL,NULL
+98,Social Science,General Social Science,SYS330,NULL,Human Relations in Organizations,NULL,NULL,1,NULL,NULL
+99,Computation,Computation,COS104,NULL,Computing and Culture - Applications and Context ,NULL,NULL,1,0.89,1
+100,Computation,Computation,COS120,NULL,Introduction to Computational Problem Solving,NULL,1,NULL,1.3,NULL
+101,Computation,Computation,COS130,NULL,Computational Problem Solving for Engineers,NULL,NULL,1,0.06,NULL
+102,Computation,Computation,COS321H,NULL,Ethics and Technology,NULL,NULL,1,NULL,NULL
+103,Computation,Computation,EDU242,NULL,Education Technology in Elementary Education,NULL,NULL,1,0,NULL
+104,Computation,Computation,MAT285,NULL,Technology for Mathematics Education,1,NULL,NULL,NULL,NULL
+105,Computation,Computation,SYS101,NULL,Introduction to Systems,NULL,NULL,1,NULL,NULL
+106,Computation,Computation,SYS120,NULL,Introduction to Problem Solving,NULL,NULL,1,0.06,NULL
+107,Mathematics,Mathematics,MAT110,NULL,Finite Mathematics,1,1,1,3.25,NULL
+108,Mathematics,Mathematics,MAT120,NULL,Investigations in Mathematics,1,NULL,1,0.54,NULL
+109,Mathematics,Mathematics,MAT140,NULL,Funcamental Calculus for Applications,NULL,NULL,NULL,2.43,NULL
+110,Mathematics,Mathematics,MAT145,NULL,Introduction to Functions and Calculus,NULL,NULL,NULL,NULL,NULL
+111,Mathematics,Mathematics,MAT151,NULL,Calculus I,1,NULL,1,14.71,NULL
+112,Mathematics,Mathematics,MAT180,NULL,Problem Solving,1,NULL,1,NULL,NULL
+113,Mathematics,Mathematics,MAT210,NULL,Introductory Statistics,1,NULL,1,7.01,NULL
+114,Mathematics,Mathematics,MAT220,NULL,Ways of Knowing,NULL,NULL,NULL,NULL,NULL
+115,Mathematics,Mathematics,MAT301,MAT302,Number Concepts / Geometry & Measurement for Elem. Teachers,1,1,1,NULL,NULL
+116,Mathematics,Mathematics,SOC355,NULL,Applied Social Statistics,1,NULL,1,NULL,NULL
+117,Natural Science,Life Science,BIO100,NULL,General Biology,NULL,NULL,NULL,3.61,NULL
+118,Natural Science,Life Science,BIO102,NULL,Biology for Educators,NULL,1,1,0.06,NULL
+119,Natural Science,Life Science,BIO104,NULL,Animal Biology,NULL,NULL,NULL,NULL,NULL
+120,Natural Science,Life Science,BIO106,NULL,Human Biology,NULL,1,NULL,0.59,NULL
+121,Natural Science,Life Science,BIO107,NULL,Introduction to Wildlife,NULL,1,1,NULL,NULL
+122,Natural Science,Life Science,BIO112,NULL,Topics in Biology,NULL,1,NULL,NULL,NULL
+123,Natural Science,Life Science,BIO113,NULL,Botany for Beginners,NULL,NULL,NULL,NULL,NULL
+124,Natural Science,Life Science,BIO201,NULL,Biology I: Foundations of Cell Biology and Genetics,NULL,1,1,4.2,NULL
+125,Natural Science,Life Science,BIO203,NULL,Principles of Genetics,1,NULL,1,NULL,NULL
+126,Natural Science,Life Science,BIO310,NULL,Human Anatomy and Psyology I,1,NULL,NULL,1.99,NULL
+127,Natural Science,Life Science,CHE120,NULL,Forensic Science,NULL,NULL,NULL,NULL,NULL
+128,Natural Science,Life Science,ENS204,NULL,Principles of Ecology,1,NULL,1,NULL,NULL
+129,Natural Science,Life Science,SUS200,NULL,Environment and Society,NULL,NULL,NULL,2.4,NULL
+130,Natural Science,Life Science,SUS211,NULL,Crops and Society,NULL,NULL,NULL,NULL,NULL
+131,Natural Science,Life Science,SUS231,NULL,"Environmental Science, Society, and Sustainability",NULL,1,NULL,0.3,NULL
+132,Natural Science,Physical Science,CHE100,NULL,Chemistry for Living,NULL,NULL,1,1.56,NULL
+133,Natural Science,Physical Science,CHE203,NULL,Chemistry for Nursing,NULL,1,NULL,NULL,NULL
+134,Natural Science,Physical Science,CHE120,NULL,Forensic Science,NULL,NULL,NULL,NULL,NULL
+135,Natural Science,Physical Science,CHE201,NULL,"General, Organic, and Biochemistry I",NULL,NULL,NULL,1.62,NULL
+136,Natural Science,Physical Science,CHE211,NULL,College Chemistry I,NULL,NULL,NULL,3.04,NULL
+137,Natural Science,Physical Science,PHY120,NULL,Renewable Energy Principles,NULL,NULL,1,NULL,NULL
+138,Natural Science,Physical Science,PHY203,NULL,General Physics I,NULL,NULL,NULL,2.53,NULL
+139,Natural Science,Physical Science,PHY211,NULL,University Physics I,1,1,NULL,0.78,NULL
+140,Natural Science,Earth Science,ENS240,NULL,Introduction to Geology,NULL,NULL,1,0.13,NULL
+141,Natural Science,Earth Science,ENS241,NULL,Physical Geology,NULL,1,1,0.33,NULL
+142,Natural Science,Earth Science,ENS242,NULL,Geology of Indiana,NULL,NULL,NULL,NULL,NULL
+143,Natural Science,Earth Science,GEO210,NULL,Physical Geography,NULL,NULL,NULL,0.21,NULL
+144,Natural Science,Earth Science,ENS242,NULL,Geology of Indiana,NULL,NULL,NULL,NULL,NULL
+145,Natural Science,Earth Science,GEO210,NULL,Physical Geography,NULL,NULL,NULL,0.21,NULL
+146,Natural Science,Earth Science,PHY201,NULL,Introductory Astronomy,NULL,NULL,NULL,0.32,NULL
+147,Natural Science,Natural Science,NAS201,NULL,Nature of Science,NULL,NULL,NULL,NULL,NULL
+173,History,History,HIS103,NULL,World History I,NULL,1,1,1.62,NULL
+174,History,History,HIS104,NULL,World History II,NULL,NULL,NULL,4.77,NULL
+175,History,History,HIS124,NULL,Hist of US to 1877,NULL,NULL,NULL,16.7,NULL
+176,History,History,HIS125,NULL,Hist of US Since 1877,NULL,1,1,12.57,NULL
+177,History,History,HIS165,NULL,Intro Museums and Archives,NULL,NULL,1,NULL,NULL
+178,History,History,HIS211,NULL,Hist & Geo of Latin America-CC,NULL,NULL,1,NULL,NULL
+179,History,History,HIS224,NULL,The Middle Ages,NULL,NULL,NULL,0.06,NULL
+180,History,History,HIS225,NULL,Women in Ancient Egypt,NULL,NULL,NULL,NULL,NULL
+181,History,History,HIS226,NULL,Women in World History,NULL,NULL,1,NULL,NULL
+182,History,History,HIS227,NULL,War in American History-SP,NULL,NULL,NULL,NULL,NULL
+183,History,History,HIS228,NULL,The Roosevelts,NULL,NULL,NULL,NULL,NULL
+184,History,History,HIS229,NULL,"Power, Liberty, and Virtue",NULL,NULL,1,NULL,NULL
+185,History,History,HIS230,NULL,American Religious History,NULL,NULL,1,NULL,NULL
+186,History,History,HIS232,NULL,Early Christianity Thru Mediev,NULL,NULL,NULL,NULL,NULL
+187,History,History,HIS233,NULL,Reformation Christianity,NULL,NULL,NULL,NULL,NULL
+188,History,History,HIS234,NULL,Euro Christianity 1650-Present,NULL,NULL,NULL,NULL,NULL
+189,History,History,HIS235,NULL,Women in American History,NULL,NULL,NULL,NULL,NULL
+190,History,History,HIS245,NULL,Revolutionary America,NULL,NULL,NULL,NULL,NULL
+191,History,History,HIS270H,NULL,History&Culture Greece Hon CC,NULL,NULL,NULL,NULL,NULL
+192,History,History,HIS321,NULL,The Modern Middle East-CC,NULL,NULL,1,NULL,NULL
+193,History,History,HIS335,NULL,Modern European Empires,NULL,NULL,NULL,NULL,NULL
+194,History,History,HIS340,NULL,Colonial America,NULL,NULL,NULL,NULL,NULL
+195,History,History,HIS345,NULL,Revolutionary America,NULL,NULL,NULL,NULL,NULL
+196,History,History,HIS376,NULL,Constitution: Institut Powers,NULL,NULL,NULL,NULL,NULL
+197,History,History,HIS499,NULL,Instructional Assistant,NULL,NULL,1,NULL,NULL
+198,Stewardship of the Body,Stewardship of the Body,KIN200CC,NULL,Camping and Canoeing,1,NULL,NULL,NULL,NULL
+199,Stewardship of the Body,Stewardship of the Body,KIN200DF,NULL,Self Defense/Safety for Women,NULL,NULL,1,NULL,NULL
+200,Stewardship of the Body,Stewardship of the Body,KIN200FD,NULL,Folk Dances of Other Cultures,1,NULL,1,NULL,NULL
+201,Stewardship of the Body,Stewardship of the Body,KIN200FN,NULL,Functional Fitness,1,NULL,1,0.08,NULL
+202,Stewardship of the Body,Stewardship of the Body,KIN200G,NULL,Golf,1,NULL,NULL,NULL,NULL
+203,Stewardship of the Body,Stewardship of the Body,KIN200H,NULL,Beginning Horsemanship,1,NULL,1,0.06,NULL
+204,Stewardship of the Body,Stewardship of the Body,KIN200I,NULL,Individualized Physical Edu,1,NULL,1,0.06,NULL
+205,Stewardship of the Body,Stewardship of the Body,KIN200J,NULL,Acting,1,NULL,NULL,NULL,NULL
+206,Stewardship of the Body,Stewardship of the Body,KIN200P,NULL,Personal Fitness,1,NULL,NULL,NULL,NULL
+207,Stewardship of the Body,Stewardship of the Body,KIN200RU,NULL,Running,1,NULL,1,NULL,NULL
+208,Stewardship of the Body,Stewardship of the Body,KIN200U,NULL,Circuit Training,1,NULL,NULL,NULL,NULL
+209,Stewardship of the Body,Stewardship of the Body,KIN200W,NULL,Weight Training,1,NULL,NULL,0,NULL
+210,Stewardship of the Body,Stewardship of the Body,KIN200YO,NULL,Yoga,1,NULL,NULL,NULL,NULL
+211,Stewardship of the Body,Stewardship of the Body,KIN200Z,NULL,Athletic Participation,1,NULL,1,NULL,NULL
+212,Aesthetic Literacy,Performing Arts,MUS105B,NULL,Applied Lesson-Brass,NULL,1,1,NULL,NULL
+213,Aesthetic Literacy,Performing Arts,MUS105G,NULL,Applied Lesson-Guitar,NULL,1,1,NULL,NULL
+214,Aesthetic Literacy,Performing Arts,MUS105K,NULL,Applied Lesson-Piano(Keyboard),NULL,1,1,0.06,NULL
+215,Aesthetic Literacy,Performing Arts,MUS105N,NULL,Applied Lesson-Organ,NULL,1,NULL,NULL,NULL
+216,Aesthetic Literacy,Performing Arts,MUS105P,NULL,Applied Lesson-Percussion,NULL,1,1,NULL,NULL
+217,Aesthetic Literacy,Performing Arts,MUS105S,NULL,Applied Lesson-Strings,NULL,1,1,NULL,NULL
+218,Aesthetic Literacy,Performing Arts,MUS105V,NULL,Applied Lesson-Voice (1/2),NULL,1,1,NULL,NULL
+219,Aesthetic Literacy,Performing Arts,MUS105W,NULL,Applied Lesson-Woodwind,NULL,1,1,NULL,NULL
+220,Aesthetic Literacy,Fine Arts,ART250C,NULL,Participation: Ceramics,NULL,1,1,0.06,NULL
+221,Aesthetic Literacy,Fine Arts,ART250D,NULL,Participation: Drawing,NULL,1,NULL,NULL,NULL
+222,Aesthetic Literacy,Fine Arts,ART250W,NULL,Watercolor Painting,NULL,NULL,1,NULL,NULL
+223,Aesthetic Literacy,Performing Arts,DAN221,NULL,Ballet,NULL,NULL,NULL,NULL,NULL
+224,Aesthetic Literacy,Performing Arts,DAN222,NULL,Dance Tech Actor II: Jazz,NULL,NULL,1,NULL,NULL
+225,Aesthetic Literacy,Performing Arts,DAN223,NULL,Dance Tech Actor III: Tap,NULL,NULL,NULL,NULL,NULL
+226,Aesthetic Literacy,Performing Arts,DAN224,NULL,Dance Tech Actor IV:MusThrStyl,NULL,NULL,NULL,NULL,NULL
+227,Aesthetic Literacy,Performing Arts,DAN322,NULL,Jazz,NULL,NULL,1,NULL,NULL
+228,Aesthetic Literacy,Performing Arts,DAN323,NULL,Dance Tech Actor III: Tap,NULL,NULL,NULL,NULL,NULL
+229,Aesthetic Literacy,Performing Arts,DAN324,NULL,Dance Tech IV MT Styles,NULL,NULL,NULL,NULL,NULL
+230,Aesthetic Literacy,Performing Arts,MUS310GM,NULL,Exploration Global Music Ensem,NULL,NULL,NULL,NULL,NULL
+231,Aesthetic Literacy,Performing Arts,MUS310JC,NULL,Jazz Combo,NULL,NULL,NULL,NULL,NULL
+232,Aesthetic Literacy,Performing Arts,MUS310JE,NULL,Jazz Ensemble,NULL,NULL,NULL,NULL,NULL
+233,Aesthetic Literacy,Performing Arts,MUS310LT,NULL,Lyric Theatre,NULL,NULL,NULL,NULL,NULL
+234,Aesthetic Literacy,Performing Arts,MUS310TS,NULL,Taylor Sounds,NULL,NULL,NULL,NULL,NULL
+235,Aesthetic Literacy,Performing Arts,MUS310WC,NULL,Taylor University Women Chorus,NULL,NULL,NULL,NULL,NULL
+236,Aesthetic Literacy,Fine Arts,ART313,NULL,Western Art History II,1,NULL,NULL,NULL,NULL
