@@ -2,17 +2,15 @@ import React, {useState, useEffect} from "react";
 import ClassCard from "./ClassCard";
 
 function MainDashboard() {
-    const exampleClass = {
-        title: 'Introduction to Biology',
-        code: 'BIO 100',
-        instructor: 'Dr. Sarah Johnson',
-        department: 'Science',
-        description: 'Fundamental concepts in biology including cell structure, genetics, and evolution.',
-        rating: 4.3,
-        reviewCount: 45,
-    };
-
-    const [classes, setClasses] = useState([{fcc_requirement: "", fcc_requirement_group: "", subject_course: "", subject_course2: "", course_title: ""}]);
+    const [classes, setClasses] = useState([{
+        fcc_requirement: "", 
+        fcc_requirement_group: "", 
+        subject_course: "", 
+        subject_course2: "", 
+        course_title: "",
+        avg_rating: 0,
+        num_reviews: 0
+    }]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -39,7 +37,7 @@ function MainDashboard() {
         <div>
         <ul>
             {classes.map((cls) => (
-            <ClassCard title={cls.course_title} code={cls.subject_course} department={cls.fcc_requirement} rating={5} reviewCount={67} />
+            <ClassCard title={cls.course_title} code={cls.subject_course} group={cls.fcc_requirement} subgroup={cls.fcc_requirement_group} rating={cls.avg_rating} reviewCount={cls.num_reviews} />
             ))}
         </ul>
         </div>

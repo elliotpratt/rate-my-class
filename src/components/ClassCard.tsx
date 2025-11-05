@@ -4,12 +4,13 @@ import './card.css';
 interface ClassCardProps {
     title: string;
     code: string;
-    department: string;
+    group: string;
+    subgroup: string;
     rating: number;
     reviewCount: number;
 }
 
-function ClassCard({ title, code, department, rating, reviewCount }: ClassCardProps) {
+function ClassCard({ title, code, group, subgroup, rating, reviewCount }: ClassCardProps) {
   return (
     <div className="class-card">
       <div className="class-card-left">
@@ -18,7 +19,8 @@ function ClassCard({ title, code, department, rating, reviewCount }: ClassCardPr
             {code} - {title}
           </h3>
           <div className="class-tags">
-            <span className="class-tag">{department}</span>
+            <span className="class-tag">{group}</span>
+            {subgroup == group ? null : <span className="class-tag">{subgroup}</span>}
           </div>
         </div>
       </div>
