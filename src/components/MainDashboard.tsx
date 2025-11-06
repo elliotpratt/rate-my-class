@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Search, Plus, LogOut, BookOpen } from 'lucide-react';
 import AddClassDialog from './AddClassDialogue';
+import ClassCard from './ClassCard';
 import { ClassItem } from '../types';
 
 interface MainDashboardProps {
@@ -75,7 +76,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
       <header className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-xl font-bold text-blue-600">GumBD - Class Database</h1>
+            <h1 className="text-xl font-bold text-blue-600">Class Database</h1>
             <button 
               onClick={onLogout}
               className="flex items-center gap-2 px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50"
