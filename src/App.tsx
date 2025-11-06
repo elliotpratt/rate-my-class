@@ -11,7 +11,7 @@ function App() {
             <Route path="/" element={<LoginPage />} />
             <Route path="/home" element={<MainDashboard />} />
             <Route path="/rating" element={<RatingForm />} />
-            <Route path="/review" element={<ReviewPage />} />
+            <Route path="/reviews/:courseID" element={<ReviewPage />} />
         </Routes>
         </BrowserRouter>
     );

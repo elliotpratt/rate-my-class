@@ -1,6 +1,10 @@
+import { useParams } from "react-router-dom";
+
 function ReviewPage() {
+    const { courseID } = useParams();
+
     return (
-        <h1>Review</h1>
+        <h1>{courseID?.toUpperCase()}</h1>
     );
 }
 

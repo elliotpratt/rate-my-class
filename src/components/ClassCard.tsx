@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from "react-router";
 import './card.css';
 
 interface ClassCardProps {
@@ -11,8 +12,14 @@ interface ClassCardProps {
 }
 
 function ClassCard({ title, code, group, subgroup, rating, reviewCount }: ClassCardProps) {
+  const navigate = useNavigate();
+
+  function handleClick() {
+    navigate(`/reviews/${code}`);
+  }
+  
   return (
-    <div className="class-card">
+    <div onClick={ handleClick } tabIndex={0} className="class-card">
       <div className="class-card-left">
         <div className="class-info">
           <h3 className="class-title">
