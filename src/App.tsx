@@ -1,20 +1,56 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import LoginPage from './components/LoginPage';
+import { useState } from 'react';
+import LoginPage from './components/loginPage';
 import MainDashboard from './components/MainDashboard';
-import RatingForm from './components/RatingForm';
 import ReviewPage from './components/ReviewPage';
+import { ClassItem, View } from './types';
 
-function App() {
+export default function App() {
+  const [currentView, setCurrentView] = useState<View>('login');
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [selectedClass, setSelectedClass] = useState<ClassItem | null>(null);
+
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+    setCurrentView('dashboard');
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setCurrentView('login');
+    setSelectedClass(null);
+  };
+
+  const handleSelectClass = (classItem: ClassItem) => {
+    setSelectedClass(classItem);
+    setCurrentView('reviewPage');
+  };
+
+  const handleBackToDashboard = () => {
+    setCurrentView('dashboard');
+    setSelectedClass(null);
+  };
+
+  if (!isLoggedIn) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
+
+  if (currentView === 'dashboard') {
     return (
-        <BrowserRouter>
-        <Routes>
-            <Route path="/" element={<LoginPage />} />
-            <Route path="/home" element={<MainDashboard />} />
-            <Route path="/rating" element={<RatingForm />} />
-            <Route path="/review" element={<ReviewPage />} />
-        </Routes>
-        </BrowserRouter>
+      <MainDashboard
+        onSelectClass={handleSelectClass}
+        onLogout={handleLogout}
+      />
     );
-}
+  }
 
-export default App
+  if (currentView === 'reviewPage' && selectedClass) {
+    return (
+      <ReviewPage
+        classItem={selectedClass}
+        onBack={handleBackToDashboard}
+      />
+    );
+  }
+
+  return <MainDashboard onSelectClass={handleSelectClass} onLogout={handleLogout} />;
+}

@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const PORT = 3000;
+const PORT = 4000;
 const db = new sqlite3.Database("reviews.db");
 
 const fetchAll = async (db, sql, params) => {
@@ -23,20 +23,15 @@ app.get('/', (req, res) => {
     res.send('Hello, world!');
 });
 
-app.get('/api/main', (req, res) => {
-    let results;
-
-    (async () => {
+app.get('/api/main', async (req, res) => {
+    try {
         let sql = `SELECT fcc_requirement, fcc_requirement_group, subject_course, subject_course2, course_title FROM fcc`;
-
-        try {
-            results = await fetchAll(db, sql);
-        } catch (err) {
-            console.log(err);
-        } finally {
-            res.json(results);
-        }
-    })();
+        const results = await fetchAll(db, sql, []);
+        res.json(results);
+    } catch (err) {
+        console.error('Error fetching data:', err);
+        res.status(500).json({ error: 'Failed to fetch data' });
+    }
 });
 
 // (async () => {
