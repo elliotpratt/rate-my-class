@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from "react-router";
-import './card.css';
+import './classCard.css';
 
 interface ClassCardProps {
     title: string;
