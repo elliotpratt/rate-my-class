@@ -13,6 +13,7 @@ function createTable(file, table_name) {
         columns = headers;
         // generate text of SQL commands
         const cols = columns.map((h) => `${h} BLOB`).join(', ');
+        console.log(cols);
         // create table with columns for each header
         db.prepare(`DROP TABLE IF EXISTS ${table_name}`).run();
         db.prepare(`CREATE TABLE ${table_name} (${cols})`).run();
@@ -36,9 +37,5 @@ function createTable(file, table_name) {
 const db = new Database("reviews.db");
 
 createTable('fcc_data.csv', 'fcc');
-const num_fcc_rows = db.prepare(`SELECT COUNT(*) FROM fcc`).get();
-console.log("FCC: ", num_fcc_rows);
 
 createTable('course_sections.csv', 'courses');
-const num_courses_rows = db.prepare(`SELECT COUNT(*) FROM courses`).get();
-console.log("Courses: ", num_courses_rows);
