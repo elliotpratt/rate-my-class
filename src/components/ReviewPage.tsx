@@ -4,11 +4,15 @@ import ReviewCard from "./ReviewCard";
 import { ClassItem } from "../types";
 import { Review } from "../types";
 
-function ReviewPage() {
+interface ReviewPageProps {
+    classItem: ClassItem;
+    onBack: () => void;
+}
+
+function ReviewPage({ classItem, onBack }: ReviewPageProps) {
     const { courseID } = useParams();
     const [classReviews, setReviews] = useState<ClassItem[]>([]);
     const [loading, setLoading] = useState(true);
-    const [foo, setFoo] = useState(-1);
 
     useEffect(() => {
         fetch('http://localhost:3000/api/reviews', {
@@ -59,12 +63,16 @@ function ReviewPage() {
         });
     }, []);
 
-    if (loading) return <p>Loading reviews...</p>;
-
     return (
-        <div style={{ maxWidth: "700px", margin: "auto" }}>
-            <h1>{classReviews[0].code}</h1>
-            <h1>{classReviews[0].name}</h1>
+        <div className="min-h-screen bg-gray-50 p-6">
+            <button 
+                onClick={onBack}
+                className="mb-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+                ← Back to Dashboard
+            </button>
+            <h1 className="text-2xl font-bold mb-4">{classItem.code} - {classItem.name}</h1>
+            <p className="text-gray-600">Review page for {classItem.name} coming soon...</p>
             <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
             <h1>Rating: {classReviews[0].overallRating.toFixed(1)}</h1>
             <ul>
@@ -74,6 +82,5 @@ function ReviewPage() {
             </ul>
         </div>
     );
-}
 
 export default ReviewPage

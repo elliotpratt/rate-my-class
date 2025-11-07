@@ -22,3 +22,7 @@ export interface Review {
   hw_load_rating: number;
   test_heavy_rating: number;
 }
+
+export type View = 'login' | 'dashboard' | 'reviewPage';
+
+export type Department = 'Science' | 'Math' | 'Lang' | 'Bible' | 'History';

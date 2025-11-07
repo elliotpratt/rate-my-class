@@ -45,8 +45,12 @@ console.log("FCC: ", num_fcc_rows);
 
 await createTable('course_sections.csv', 'courses');
 const num_courses_rows = db.prepare(`SELECT COUNT(*) FROM courses`).get();
+<<<<<<< backend/import_csv.js
 console.log("Courses: ", num_courses_rows);
 
 await createTable('course_reviews_2000.csv', 'review');
 const num_review_rows = db.prepare(`SELECT COUNT(*) FROM review`).get();
 console.log("Reviews: ", num_review_rows);
+=======
+console.log("Courses: ", num_courses_rows);
+>>>>>>> backend/import_csv.js

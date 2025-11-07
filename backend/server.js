@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const PORT = 3000;
+const PORT = 4000;
 const db = new Database("reviews.db");
 db.pragma('journal_mode = WAL');
 
