@@ -73,14 +73,15 @@ function ReviewPage({ classItem, onBack }: ReviewPageProps) {
             </button>
             <h1 className="text-2xl font-bold mb-4">{classItem.code} - {classItem.name}</h1>
             <p className="text-gray-600">Review page for {classItem.name} coming soon...</p>
-            <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
+            {/* <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
             <h1>Rating: {classReviews[0].overallRating.toFixed(1)}</h1>
             <ul>
                 {classReviews[0].reviews.map((rev) => (
                 <ReviewCard rating={rev.overall_rating} author={rev.name} date={rev.date} writing={rev.writing_rating} reading={rev.reading_rating} difficulty={rev.difficulty_rating} workload={rev.hw_load_rating} tests={rev.test_heavy_rating} review={rev.review} />
                 ))}
-            </ul>
+            </ul> */}
         </div>
     );
+}
 
 export default ReviewPage
