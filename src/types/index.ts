@@ -11,15 +11,16 @@ export interface ClassItem {
 }
 
 export interface Review {
-  id: number;
-  overall: number;
-  difficulty: number;
-  learning: number;
-  participate: number;
-  workload: number;
-  comment: string;
-  date: string;
-  studentName: string;
+  course_number: string;
+  review: string;
+  name: string;
+  date: Date;
+  overall_rating: number;
+  writing_rating: number;
+  reading_rating: number;
+  difficulty_rating: number;
+  hw_load_rating: number;
+  test_heavy_rating: number;
 }
 
 export type View = 'login' | 'dashboard' | 'reviewPage';

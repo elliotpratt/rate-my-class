@@ -1,0 +1,69 @@
+.review-card {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.review-card:hover {
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.review-card__rating {
+  background-color: #eaf3ff;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 1.4rem;
+  border-radius: 8px;
+  padding: 6px 14px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.review-card__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-card__author {
+  font-weight: 500;
+  color: #111827;
+  margin: 0;
+}
+
+.review-card__date {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.review-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 20px;
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.review-card__comment {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.review-card__comment p {
+  margin: 0;
+}
