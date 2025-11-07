@@ -18,7 +18,7 @@ function ReviewCard({ rating, author, date, writing, reading, difficulty, worklo
   return (
     <div className="review-card">
       <div className="review-card__header">
-        <div className="review-card__rating">{rating.toFixed(1)}</div>
+        <div className="review-card__rating">{rating}</div>
         <div className="review-card__info">
           <p className="review-card__author">{author || "Anonymous Student"}</p>
           <p className="review-card__date">{date.toDateString()}</p>
@@ -26,11 +26,11 @@ function ReviewCard({ rating, author, date, writing, reading, difficulty, worklo
       </div>
 
       <div className="review-card__metrics">
-        <div><strong>Writing Load:</strong> {writing.toFixed(1)}</div>
-        <div><strong>Reading Load:</strong> {reading.toFixed(1)}</div>
-        <div><strong>Difficulty:</strong> {difficulty.toFixed(1)}</div>
-        <div><strong>Work Load:</strong> {workload.toFixed(1)}</div>
-        <div><strong>Test Heaviness:</strong> {tests.toFixed(1)}</div>
+        <div><strong>Writing Load:</strong> {writing}</div>
+        <div><strong>Reading Load:</strong> {reading}</div>
+        <div><strong>Difficulty:</strong> {difficulty}</div>
+        <div><strong>Work Load:</strong> {workload}</div>
+        <div><strong>Test Heaviness:</strong> {tests}</div>
       </div>
 
       {review && (

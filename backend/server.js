@@ -21,6 +21,7 @@ app.get('/api/main', (req, res) => {
         item.num_reviews = Object.values(num_reviews)[0];
         return item;
     });
+    // console.log(results);
     res.json(results);
 });
 
@@ -28,29 +29,28 @@ app.get('/api/main', (req, res) => {
 // receive course number
 // send back reviews for course
 app.post('/api/reviews', (req, res) => {
-    const { class_id } = req.body;
-    console.log(class_id);
-    const class_titles = db.prepare(`SELECT DISTINCT course FROM courses WHERE subject_course LIKE '${class_id}%'`).all();
-    const stmt = db.prepare(`SELECT AVG(?) FROM review WHERE course_number LIKE '${class_id}%'`);
-    const ratings = ["overall_rating", "writing_rating", "reading_rating", "difficulty_rating", "hw_load_rating", "test_heavy_rating"];
-    const avg_rating = stmt.get("overall_rating");
+    const class_id = req.body.id;
+    const class_title = db.prepare(`SELECT course_title FROM fcc WHERE subject_course LIKE '${class_id}%'`).get();
+    const avg_rating = db.prepare(`SELECT AVG(overall_rating) FROM review WHERE course_number LIKE '${class_id}%'`).get();
+    const ratings = ["writing_rating", "reading_rating", "difficulty_rating", "hw_load_rating", "test_heavy_rating"];
     let category_ratings = [];
     ratings.forEach((v, i) => {
-        category_ratings[v] = stmt.get(v);
+        const rating = db.prepare(`SELECT AVG(${v}) FROM review WHERE course_number LIKE '${class_id}%'`).get();
+        category_ratings[i] = Object.values(rating)[0];
     });
 
     const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course_number LIKE '${class_id}%'`).get();
     const reviews = db.prepare(`SELECT * FROM review WHERE course_number LIKE '${class_id}%'`).all();
 
-    let results = {
+    let results = [{
         subject_course: class_id,
-        course_title: class_titles,
-        num_reviews: num_reviews,
-        avg_rating: avg_rating,
+        course_title: Object.values(class_title)[0],
+        num_reviews: Object.values(num_reviews)[0],
+        avg_rating: Object.values(avg_rating)[0],
         category_ratings: category_ratings,
         reviews: reviews,
-    }
-    console.log(results);
+    }]
+    // console.log(JSON.stringify(results, null, 2));
     res.json(results);
 });
 

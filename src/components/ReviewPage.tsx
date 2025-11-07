@@ -1,18 +1,14 @@
 import React, {useState, useEffect} from "react";
 import { useParams } from "react-router-dom";
 import ReviewCard from "./ReviewCard";
+import { ClassItem } from "../types";
+import { Review } from "../types";
 
 function ReviewPage() {
     const { courseID } = useParams();
-    const [reviews, setReviews] = useState([{
-        subject_course: "", 
-        course_title: "", 
-        num_reviews: 0, 
-        avg_rating: 0, 
-        category_ratings: [],
-        reviews: []
-    }]);
+    const [classReviews, setReviews] = useState<ClassItem[]>([]);
     const [loading, setLoading] = useState(true);
+    const [foo, setFoo] = useState(-1);
 
     useEffect(() => {
         fetch('http://localhost:3000/api/reviews', {
@@ -20,7 +16,7 @@ function ReviewPage() {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify( courseID ), // send course ID to backend to fetch reviews
+            body: JSON.stringify( {id: courseID} ), // send course ID to backend to fetch reviews
         })
         .then((res) => {
             if (!res.ok) {
@@ -29,7 +25,32 @@ function ReviewPage() {
             return res.json();
         })
         .then((data) => {
-            setReviews(data);
+            // Map backend rows to ClassItem; backend provides fields like subject_course and course_title.
+            const rev_mapped: Review[] = (data[0].reviews || []).map((v: any) => ({
+                course_number: v.course_number ?? "Unknown",
+                review: v.review ?? "",
+                name: v.name ?? "Anonymous Student",
+                date: new Date(v.date) ?? new Date(2025,1,1),
+                overall_rating: v.overall_rating ?? 0,
+                writing_rating: v.writing_rating ?? 0,
+                reading_rating: v.reading_rating ?? 0,
+                difficulty_rating: v.difficulty_rating ?? 0,
+                hw_load_rating: v.hw_load_rating ?? 0,
+                test_heavy_rating: v.test_heavy_rating ?? 0,
+            }));
+            const mapped: ClassItem[] = (data || []).map((row: any, idx: number) => ({
+                id: row.id ?? idx,
+                code: row.subject_course ?? 'UNKNOWN',
+                name: row.course_title ?? 'No title',
+                department: 'Unknown',
+                professor: row.professor ?? 'TBA',
+                description: row.description ?? '',
+                overallRating: row.avg_rating ?? 0,
+                totalReviews: row.num_reviews ?? 0,
+                reviews: rev_mapped,
+            }));
+
+            setReviews(mapped);
             setLoading(false);
         })
         .catch((err) => {
@@ -42,10 +63,15 @@ function ReviewPage() {
 
     return (
         <div style={{ maxWidth: "700px", margin: "auto" }}>
-            <h1>{courseID}</h1>
-            <h1>{reviews[0].course_title}</h1>
-            <h1>Number of reviews: {reviews[0].num_reviews}</h1>
-            <h1>Rating: {reviews[0].avg_rating}</h1>
+            <h1>{classReviews[0].code}</h1>
+            <h1>{classReviews[0].name}</h1>
+            <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
+            <h1>Rating: {classReviews[0].overallRating.toFixed(1)}</h1>
+            <ul>
+                {classReviews[0].reviews.map((rev) => (
+                <ReviewCard rating={rev.overall_rating} author={rev.name} date={rev.date} writing={rev.writing_rating} reading={rev.reading_rating} difficulty={rev.difficulty_rating} workload={rev.hw_load_rating} tests={rev.test_heavy_rating} review={rev.review} />
+                ))}
+            </ul>
         </div>
     );
 }
