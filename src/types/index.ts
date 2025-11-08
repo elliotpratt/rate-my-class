@@ -15,6 +15,7 @@ export interface Review {
   review: string;
   name: string;
   date: Date;
+  professor: string,
   overall: number;
   difficulty: number;
   learning: number;

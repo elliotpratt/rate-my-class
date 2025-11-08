@@ -37,6 +37,7 @@ function ReviewPage() {
                 review: v.review ?? "",
                 name: v.name ?? "Anonymous Student",
                 date: new Date(v.date) ?? new Date(2025,1,1),
+                professor: v.professor ?? "",
                 overall: v.overall ?? 0,
                 difficulty: v.difficulty ?? 0,
                 learning: v.learning ?? 0,

@@ -31,7 +31,6 @@ app.get('/api/main', (req, res) => {
         item.avg_rating = Math.round(Object.values(avg_rating)[0] * 10) / 10;
         item.num_reviews = Object.values(num_reviews)[0];
         item.professors = formatted_prof_list;
-        return item;
     });
     // console.log(results);
     res.json(results);
