@@ -1,0 +1,196 @@
+/* MainDashboard.css
+   Adapted from login.css so the dashboard shares the same visual design.
+*/
+
+.dashboard-root {
+  font-family: 'Inter', sans-serif;
+  background: #f5f7ff;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Header tweaks to match the login card look */
+.dashboard-root header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-title {
+  color: #2563eb;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.dashboard-subtitle {
+  color: #4b5563;
+}
+
+/* Button style matching login page primary button */
+/* NOTE: Removed custom .btn-primary to avoid overriding the project's Button component styles. */
+
+/* Small card-like style for list items when you want the same visual lift */
+.card-style {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  /* subtle border similar to the screenshot */
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 150ms ease, transform 120ms ease;
+}
+
+.card-style:hover {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+  transform: translateY(-3px);
+}
+
+/* NOTE: Removed detailed .search-input rules so the shared `Input` component controls sizing.
+   We keep a small set of header-scoped layout rules below to ensure structure. */
+
+.search-icon {
+  color: #6b7280;
+  width: 20px;
+  height: 20px;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* NOTE: Removed .add-class-btn rules so the shared Button component controls appearance. */
+
+/* Department pills sizing */
+.dept-pill {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  background: white; /* default white */
+  color: #111827;
+  border: 1px solid #e6e7eb;
+  margin: 6px 8px 6px 0;
+}
+
+/* Control pill size shared by header controls (search input, add/logout buttons) */
+.control-pill {
+  min-height: 36px;
+  height: 36px;
+  padding: 6px 12px !important;
+  border-radius: 12px !important;
+  font-size: 0.95rem !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Specifically style the Input element when using control-pill so it visually matches dept pills */
+input.control-pill {
+  height: 36px;
+  min-height: 36px;
+  padding-left: 52px; /* space for search icon */
+  padding-right: 12px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #e6e7eb;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Make sure placeholder color and text size are consistent */
+input.control-pill::placeholder {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* When Tailwind sets bg-black text-white on the selected pill, allow that to override */
+.dept-pill.bg-black {
+  background: #0f172a;
+  color: white;
+  border-color: transparent;
+}
+
+/* Icon pill on the left of each card (pale blue rounded square with centered icon) */
+.icon-pill {
+  width: 56px;
+  height: 56px;
+  background: #e9f2ff; /* pale blue */
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-pill svg {
+  color: #2563eb; /* blue icon color */
+  width: 28px;
+  height: 28px;
+}
+
+/* Rating block on the far right of the card */
+.rating-block {
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+}
+
+.rating-number {
+  color: #2563eb;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rating-sub {
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* Grid layout for a card row: icon | content | rating */
+.card-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 96px;
+  gap: 16px;
+  align-items: start; /* content top-align */
+}
+
+.card-row .rating-block {
+  align-self: center; /* vertically center rating in the card */
+}
+
+/* Header-scoped layout rules to enforce two-row header structure */
+.dashboard-root header .header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-root header .header-search-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+/* Keep some of the utility helpers from the login styles */
+.centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

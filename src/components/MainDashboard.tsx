@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Search, Plus, LogOut, BookOpen } from 'lucide-react';
 import AddClassDialog from './AddClassDialogue';
-import ClassCard from './ClassCard';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+// import ClassCard from './ClassCard';
 import { ClassItem } from '../types';
+import './MainDashboard.css';
 
 interface MainDashboardProps {
   onSelectClass: (classItem: ClassItem) => void;
@@ -71,54 +74,48 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dashboard-root">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-6 py-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between mb-4">
-            <h1 className="text-xl font-bold text-blue-600">Class Database</h1>
-            <button 
-              onClick={onLogout}
-              className="flex items-center gap-2 px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50"
-            >
-              <LogOut className="w-4 h-4" />
+      <header className="bg-white border-b shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          <div className="header-top mb-4">
+            <h1 className="text-blue-600">Class Database</h1>
+            <Button variant="outline" onClick={onLogout} className="whitespace-nowrap control-pill">
+              <LogOut className="w-4 h-4 mr-2" />
               Logout
-            </button>
+            </Button>
           </div>
 
           {/* Search and Add */}
           <div className="flex gap-3">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-              <input
+            <div className="flex-1 relative ">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Input
                 type="text"
                 placeholder="Search for a class..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="pl-10 w-full control-pill"
               />
             </div>
-            <button 
-              onClick={() => setShowAddDialog(true)}
-              className="flex items-center gap-2 px-4 py-2 text-sm text-white bg-black rounded hover:bg-gray-800"
-            >
-              <Plus className="w-4 h-4" />
+            {/* <Button onClick={() => setShowAddDialog(true)} className="control-pill flex-shrink-0">
+              <Plus className="w-4 h-4 mr-2" />
               Add Class
-            </button>
+            </Button> */}
           </div>
         </div>
       </header>
 
       <div className="max-w-6xl mx-auto px-6 py-6">
         {/* Department Filters */}
-        <div className="mb-6">
+          <div className="mb-6">
           <h3 className="text-sm font-bold mb-3 text-black">Departments</h3>
           <div className="flex flex-wrap gap-2">
             {departments.map((dept) => (
               <button
                 key={dept}
                 onClick={() => setSelectedDepartment(dept)}
-                className={`px-3 py-1.5 text-sm rounded transition-colors ${
+                className={`dept-pill px-3 py-1.5 text-sm rounded transition-colors ${
                   selectedDepartment === dept
                     ? 'bg-black text-white'
                     : 'bg-white text-black border border-gray-300 hover:bg-gray-50'
@@ -143,12 +140,12 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           {!loading && !error && filteredClasses.map((classItem) => (
             <div
               key={classItem.id}
-              className="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md cursor-pointer transition-shadow p-6"
+              className="card-style bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md cursor-pointer transition-shadow p-6"
               onClick={() => onSelectClass(classItem)}
             >
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-blue-100 rounded flex items-center justify-center flex-shrink-0">
-                  <BookOpen className="w-6 h-6 text-blue-600" />
+              <div className="card-row">
+                <div className="icon-pill">
+                  <BookOpen />
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -164,11 +161,9 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
                   )}
                 </div>
 
-                <div className="text-right flex-shrink-0">
-                  <div className="text-4xl font-bold text-blue-600 leading-none">
-                    {classItem.overallRating.toFixed(1)}
-                  </div>
-                  <div className="text-xs text-gray-500 mt-1">{classItem.totalReviews} reviews</div>
+                <div className="rating-block flex-shrink-0">
+                  <div className="rating-number">{classItem.overallRating.toFixed(1)}</div>
+                  <div className="rating-sub">{classItem.totalReviews} reviews</div>
                 </div>
               </div>
             </div>
@@ -182,10 +177,10 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
         )}
       </div>
 
-      <AddClassDialog
+      {/* <AddClassDialog
         open={showAddDialog}
         onClose={() => setShowAddDialog(false)}
-      />
+      /> */}
     </div>
   );
 }
