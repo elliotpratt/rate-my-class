@@ -10,12 +10,13 @@ interface ReviewPageProps {
 }
 
 function ReviewPage({ classItem, onBack }: ReviewPageProps) {
-    const { courseID } = useParams();
+    // const { courseID } = useParams();
+    const courseID = classItem.code;
     const [classReviews, setReviews] = useState<ClassItem[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch('http://localhost:3000/api/reviews', {
+        fetch('http://localhost:4000/api/reviews', {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -53,7 +54,6 @@ function ReviewPage({ classItem, onBack }: ReviewPageProps) {
                 totalReviews: row.num_reviews ?? 0,
                 reviews: rev_mapped,
             }));
-
             setReviews(mapped);
             setLoading(false);
         })
@@ -62,6 +62,10 @@ function ReviewPage({ classItem, onBack }: ReviewPageProps) {
             setLoading(false);
         });
     }, []);
+
+    if (loading) {
+        return <p>loading</p>;
+    }
 
     return (
         <div className="min-h-screen bg-gray-50 p-6">
@@ -72,14 +76,13 @@ function ReviewPage({ classItem, onBack }: ReviewPageProps) {
                 ← Back to Dashboard
             </button>
             <h1 className="text-2xl font-bold mb-4">{classItem.code} - {classItem.name}</h1>
-            <p className="text-gray-600">Review page for {classItem.name} coming soon...</p>
-            {/* <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
+            <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
             <h1>Rating: {classReviews[0].overallRating.toFixed(1)}</h1>
             <ul>
                 {classReviews[0].reviews.map((rev) => (
                 <ReviewCard rating={rev.overall_rating} author={rev.name} date={rev.date} writing={rev.writing_rating} reading={rev.reading_rating} difficulty={rev.difficulty_rating} workload={rev.hw_load_rating} tests={rev.test_heavy_rating} review={rev.review} />
                 ))}
-            </ul> */}
+            </ul>
         </div>
     );
 }
