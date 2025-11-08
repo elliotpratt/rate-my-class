@@ -3,7 +3,7 @@ export interface ClassItem {
   code: string;
   name: string;
   department: string;
-  professor: string;
+  professors: string[];
   description: string;
   overallRating: number;
   totalReviews: number;
