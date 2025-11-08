@@ -3,17 +3,18 @@ import { useParams } from "react-router-dom";
 import ReviewCard from "./ReviewCard";
 import { ClassItem } from "../types";
 import { Review } from "../types";
+import { useNavigate } from "react-router-dom";
 
-interface ReviewPageProps {
-    classItem: ClassItem;
-    onBack: () => void;
-}
-
-function ReviewPage({ classItem, onBack }: ReviewPageProps) {
-    // const { courseID } = useParams();
-    const courseID = classItem.code;
+function ReviewPage() {
+    const { courseID } = useParams();
     const [classReviews, setReviews] = useState<ClassItem[]>([]);
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
+
+    const handleBackButton = (e: React.FormEvent) => {
+        e.preventDefault();
+        navigate("/home");
+    };
 
     useEffect(() => {
         fetch('http://localhost:4000/api/reviews', {
@@ -69,12 +70,12 @@ function ReviewPage({ classItem, onBack }: ReviewPageProps) {
     return (
         <div className="min-h-screen bg-gray-50 p-6">
             <button 
-                onClick={onBack}
+                onClick={handleBackButton}
                 className="mb-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
             >
                 ← Back to Dashboard
             </button>
-            <h1 className="text-2xl font-bold mb-4">{classItem.code} - {classItem.name}</h1>
+            <h1 className="text-2xl font-bold mb-4">{classReviews[0].code} - {classReviews[0].name}</h1>
             <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
             <h1>Rating: {classReviews[0].overallRating.toFixed(1)}</h1>
             <ul>

@@ -2,55 +2,68 @@ import { useState } from 'react';
 import LoginPage from './components/loginPage';
 import MainDashboard from './components/MainDashboard';
 import ReviewPage from './components/ReviewPage';
+import RatingForm from './components/RatingForm';
 import { ClassItem, View } from './types';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<View>('login');
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [selectedClass, setSelectedClass] = useState<ClassItem | null>(null);
+  return (
+    <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<LoginPage />} />
+      <Route path="/home" element={<MainDashboard />} />
+      <Route path="/rating" element={<RatingForm />} />
+      <Route path="/reviews/:courseID" element={<ReviewPage />} />
+    </Routes>
+    </BrowserRouter>
+  );
 
-  const handleLogin = () => {
-    setIsLoggedIn(true);
-    setCurrentView('dashboard');
-  };
+  // const [currentView, setCurrentView] = useState<View>('login');
+  // const [isLoggedIn, setIsLoggedIn] = useState(false);
+  // const [selectedClass, setSelectedClass] = useState<ClassItem | null>(null);
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setCurrentView('login');
-    setSelectedClass(null);
-  };
+  // const handleLogin = () => {
+  //   setIsLoggedIn(true);
+  //   setCurrentView('dashboard');
+  // };
 
-  const handleSelectClass = (classItem: ClassItem) => {
-    setSelectedClass(classItem);
-    setCurrentView('reviewPage');
-  };
+  // const handleLogout = () => {
+  //   setIsLoggedIn(false);
+  //   setCurrentView('login');
+  //   setSelectedClass(null);
+  // };
 
-  const handleBackToDashboard = () => {
-    setCurrentView('dashboard');
-    setSelectedClass(null);
-  };
+  // const handleSelectClass = (classItem: ClassItem) => {
+  //   setSelectedClass(classItem);
+  //   setCurrentView('reviewPage');
+  // };
 
-  if (!isLoggedIn) {
-    return <LoginPage onLogin={handleLogin} />;
-  }
+  // const handleBackToDashboard = () => {
+  //   setCurrentView('dashboard');
+  //   setSelectedClass(null);
+  // };
 
-  if (currentView === 'dashboard') {
-    return (
-      <MainDashboard
-        onSelectClass={handleSelectClass}
-        onLogout={handleLogout}
-      />
-    );
-  }
+  // if (!isLoggedIn) {
+  //   return <LoginPage onLogin={handleLogin} />;
+  // }
 
-  if (currentView === 'reviewPage' && selectedClass) {
-    return (
-      <ReviewPage
-        classItem={selectedClass}
-        onBack={handleBackToDashboard}
-      />
-    );
-  }
+  // if (currentView === 'dashboard') {
+  //   return (
+  //     <MainDashboard
+  //       onSelectClass={handleSelectClass}
+  //       onLogout={handleLogout}
+  //     />
+  //   );
+  // }
 
-  return <MainDashboard onSelectClass={handleSelectClass} onLogout={handleLogout} />;
+  // if (currentView === 'reviewPage' && selectedClass) {
+  //   return (
+  //     <ReviewPage
+  //       classItem={selectedClass}
+  //       onBack={handleBackToDashboard}
+  //     />
+  //   );
+  // }
+
+  // return <MainDashboard onSelectClass={handleSelectClass} onLogout={handleLogout} />;
 }
