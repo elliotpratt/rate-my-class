@@ -1,17 +1,15 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./login.css"; // we'll add a few lines there
 
-interface LoginPageProps {
-  onLogin: () => void;
-}
-
-function LoginPage({ onLogin }: LoginPageProps) {
+function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    onLogin();
+    navigate("/home");
   };
 
   return (

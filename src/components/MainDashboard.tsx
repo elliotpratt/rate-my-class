@@ -3,13 +3,9 @@ import { Search, Plus, LogOut, BookOpen } from 'lucide-react';
 import AddClassDialog from './AddClassDialogue';
 import ClassCard from './ClassCard';
 import { ClassItem } from '../types';
+import { useNavigate } from "react-router-dom";
 
-interface MainDashboardProps {
-  onSelectClass: (classItem: ClassItem) => void;
-  onLogout: () => void;
-}
-
-export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
+function MainDashboard() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDepartment, setSelectedDepartment] = useState<string>('all');
   const [showAddDialog, setShowAddDialog] = useState(false);
@@ -17,6 +13,17 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
   const [departments, setDepartments] = useState<string[]>(['all']);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
+
+  const handleLogout = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate("/");
+  };
+
+  const handleClassSelect = (e: React.FormEvent, course: string) => {
+    e.preventDefault();
+    navigate(`/reviews/${course}`);
+  };
 
   useEffect(() => {
     // Fetch classes from backend API and map them into the ClassItem shape used by the UI.
@@ -78,7 +85,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-xl font-bold text-blue-600">Class Database</h1>
             <button 
-              onClick={onLogout}
+              onClick={handleLogout}
               className="flex items-center gap-2 px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50"
             >
               <LogOut className="w-4 h-4" />
@@ -144,7 +151,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
             <div
               key={classItem.id}
               className="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md cursor-pointer transition-shadow p-6"
-              onClick={() => onSelectClass(classItem)}
+              onClick={(e) => handleClassSelect(e, classItem.code)}
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-blue-100 rounded flex items-center justify-center flex-shrink-0">
