@@ -15,6 +15,10 @@ function ReviewCard({ rev }: { rev: Review }) {
       </div>
 
       <div className="review-card__metrics">
+        Professor: {rev.professor}
+      </div>
+
+      <div className="review-card__metrics">
         <div><strong>Difficulty:</strong> {rev.difficulty}</div>
         <div><strong>Learning:</strong> {rev.learning}</div>
         <div><strong>Participation:</strong> {rev.participation}</div>
