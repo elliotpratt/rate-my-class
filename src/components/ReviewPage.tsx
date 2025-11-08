@@ -32,16 +32,15 @@ function ReviewPage({ classItem, onBack }: ReviewPageProps) {
         .then((data) => {
             // Map backend rows to ClassItem; backend provides fields like subject_course and course_title.
             const rev_mapped: Review[] = (data[0].reviews || []).map((v: any) => ({
-                course_number: v.course_number ?? "Unknown",
+                course: v.course ?? "Unknown",
                 review: v.review ?? "",
                 name: v.name ?? "Anonymous Student",
                 date: new Date(v.date) ?? new Date(2025,1,1),
-                overall_rating: v.overall_rating ?? 0,
-                writing_rating: v.writing_rating ?? 0,
-                reading_rating: v.reading_rating ?? 0,
-                difficulty_rating: v.difficulty_rating ?? 0,
-                hw_load_rating: v.hw_load_rating ?? 0,
-                test_heavy_rating: v.test_heavy_rating ?? 0,
+                overall: v.overall ?? 0,
+                difficulty: v.difficulty ?? 0,
+                learning: v.learning ?? 0,
+                participation: v.participation ?? 0,
+                workload: v.workload ?? 0,
             }));
             const mapped: ClassItem[] = (data || []).map((row: any, idx: number) => ({
                 id: row.id ?? idx,
@@ -79,8 +78,8 @@ function ReviewPage({ classItem, onBack }: ReviewPageProps) {
             <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
             <h1>Rating: {classReviews[0].overallRating.toFixed(1)}</h1>
             <ul>
-                {classReviews[0].reviews.map((rev) => (
-                <ReviewCard rating={rev.overall_rating} author={rev.name} date={rev.date} writing={rev.writing_rating} reading={rev.reading_rating} difficulty={rev.difficulty_rating} workload={rev.hw_load_rating} tests={rev.test_heavy_rating} review={rev.review} />
+                {classReviews[0].reviews.map((review) => (
+                <ReviewCard rev={review} />
                 ))}
             </ul>
         </div>

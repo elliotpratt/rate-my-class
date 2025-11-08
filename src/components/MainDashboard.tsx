@@ -37,8 +37,8 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           department: row.fcc_requirement_group ?? row.fcc_requirement ?? 'Unknown',
           professor: row.professor ?? 'TBA',
           description: row.description ?? '',
-          overallRating: row.overallRating ?? 0,
-          totalReviews: row.totalReviews ?? 0,
+          overallRating: row.avg_rating ?? 0,
+          totalReviews: row.num_reviews ?? 0,
           reviews: [],
         }));
 

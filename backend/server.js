@@ -15,8 +15,8 @@ db.pragma('journal_mode = WAL');
 app.get('/api/main', (req, res) => {
     let results = db.prepare(`SELECT fcc_requirement, fcc_requirement_group, subject_course, subject_course2, course_title FROM fcc`).all();
     let new_results = results.map(item => {
-        const avg_rating = db.prepare(`SELECT AVG(overall_rating) FROM review WHERE course_number LIKE '${item.subject_course}%'`).get();
-        const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course_number LIKE '${item.subject_course}%'`).get();
+        const avg_rating = db.prepare(`SELECT AVG(overall) FROM review WHERE course LIKE '${item.subject_course}%'`).get();
+        const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course LIKE '${item.subject_course}%'`).get();
         item.avg_rating = Math.round(Object.values(avg_rating)[0] * 10) / 10;
         item.num_reviews = Object.values(num_reviews)[0];
         return item;
@@ -31,16 +31,16 @@ app.get('/api/main', (req, res) => {
 app.post('/api/reviews', (req, res) => {
     const class_id = req.body.id;
     const class_title = db.prepare(`SELECT course_title FROM fcc WHERE subject_course LIKE '${class_id}%'`).get();
-    const avg_rating = db.prepare(`SELECT AVG(overall_rating) FROM review WHERE course_number LIKE '${class_id}%'`).get();
-    const ratings = ["writing_rating", "reading_rating", "difficulty_rating", "hw_load_rating", "test_heavy_rating"];
+    const avg_rating = db.prepare(`SELECT AVG(overall) FROM review WHERE course LIKE '${class_id}%'`).get();
+    const ratings = ["difficulty", "learning", "participation", "workload"];
     let category_ratings = [];
     ratings.forEach((v, i) => {
-        const rating = db.prepare(`SELECT AVG(${v}) FROM review WHERE course_number LIKE '${class_id}%'`).get();
+        const rating = db.prepare(`SELECT AVG(${v}) FROM review WHERE course LIKE '${class_id}%'`).get();
         category_ratings[i] = Object.values(rating)[0];
     });
 
-    const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course_number LIKE '${class_id}%'`).get();
-    const reviews = db.prepare(`SELECT * FROM review WHERE course_number LIKE '${class_id}%'`).all();
+    const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course LIKE '${class_id}%'`).get();
+    const reviews = db.prepare(`SELECT * FROM review WHERE course LIKE '${class_id}%'`).all();
 
     let results = [{
         subject_course: class_id,
