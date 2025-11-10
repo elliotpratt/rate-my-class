@@ -38,7 +38,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           code: row.subject_course ?? row.subject_course2 ?? 'UNKNOWN',
           name: row.course_title ?? row.subject_course ?? 'No title',
           department: row.fcc_requirement_group ?? row.fcc_requirement ?? 'Unknown',
-          professor: row.professor ?? 'TBA',
+          professors: row.professors ?? [''],
           description: row.description ?? '',
           overallRating: row.overallRating ?? 0,
           totalReviews: row.totalReviews ?? 0,
@@ -65,7 +65,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
     const matchesSearch = 
       classItem.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       classItem.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      classItem.professor.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      // classItem.professors.toLowerCase().includes(searchQuery.toLowerCase()) ||
       classItem.description.toLowerCase().includes(searchQuery.toLowerCase());
     
     const matchesDepartment = selectedDepartment === 'all' || classItem.department === selectedDepartment;
@@ -152,7 +152,11 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
                   <h2 className="text-lg font-semibold text-blue-600 hover:underline mb-1">
                     {classItem.code} - {classItem.name}
                   </h2>
-                  <p className="text-sm text-gray-700 mb-2">{classItem.professor}</p>
+                  <p className="text-sm text-gray-700 mb-2">{
+                    classItem.professors.length > 3 
+                    ? classItem.professors.slice(0, 3).join(", ") + ", ..." 
+                    : classItem.professors.join(", ")}
+                  </p>
                   <span className="inline-block px-2 py-0.5 text-xs bg-gray-200 text-gray-800 rounded">
                     {classItem.department}
                   </span>
