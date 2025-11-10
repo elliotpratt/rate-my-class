@@ -87,7 +87,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           </div>
 
           {/* Search and Add */}
-          <div className="flex gap-3">
+          <div className="flex">
             <div className="flex-1 relative ">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
               <Input

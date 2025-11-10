@@ -1,4 +1,4 @@
-import sqlite3 from "sqlite3";
+import Database from "better-sqlite3";
 import express from "express";
 import cors from "cors";
 
@@ -7,62 +7,52 @@ app.use(cors());
 app.use(express.json());
 
 const PORT = 4000;
-const db = new sqlite3.Database("reviews.db");
+const db = new Database("reviews.db");
+db.pragma('journal_mode = WAL');
 
-const fetchAll = async (db, sql, params) => {
-    return new Promise((resolve, reject) => {
-        db.all(sql, params, (err, rows) => {
-        if (err) reject(err);
-            resolve(rows);
-        });
+// respond to requests from main dahsboard
+// send back list of classes
+app.get('/api/main', (req, res) => {
+    let results = db.prepare(`SELECT fcc_requirement, fcc_requirement_group, subject_course, subject_course2, course_title FROM fcc`).all();
+    let new_results = results.map(item => {
+        const avg_rating = db.prepare(`SELECT AVG(overall) FROM review WHERE course LIKE '${item.subject_course}%'`).get();
+        const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course LIKE '${item.subject_course}%'`).get();
+        item.avg_rating = Math.round(Object.values(avg_rating)[0] * 10) / 10;
+        item.num_reviews = Object.values(num_reviews)[0];
+        return item;
     });
-};
-
-// Example route
-app.get('/', (req, res) => {
-    res.send('Hello, world!');
+    // console.log(results);
+    res.json(results);
 });
 
-app.get('/api/main', async (req, res) => {
-    try {
-        let sql = `SELECT fcc_requirement, fcc_requirement_group, subject_course, subject_course2, course_title FROM fcc`;
-        const results = await fetchAll(db, sql, []);
-        res.json(results);
-    } catch (err) {
-        console.error('Error fetching data:', err);
-        res.status(500).json({ error: 'Failed to fetch data' });
-    }
+// respond to requests from class review pages
+// receive course number
+// send back reviews for course
+app.post('/api/reviews', (req, res) => {
+    const class_id = req.body.id;
+    const class_title = db.prepare(`SELECT course_title FROM fcc WHERE subject_course LIKE '${class_id}%'`).get();
+    const avg_rating = db.prepare(`SELECT AVG(overall) FROM review WHERE course LIKE '${class_id}%'`).get();
+    const ratings = ["difficulty", "learning", "participation", "workload"];
+    let category_ratings = [];
+    ratings.forEach((v, i) => {
+        const rating = db.prepare(`SELECT AVG(${v}) FROM review WHERE course LIKE '${class_id}%'`).get();
+        category_ratings[i] = Object.values(rating)[0];
+    });
+
+    const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course LIKE '${class_id}%'`).get();
+    const reviews = db.prepare(`SELECT * FROM review WHERE course LIKE '${class_id}%'`).all();
+
+    let results = [{
+        subject_course: class_id,
+        course_title: Object.values(class_title)[0],
+        num_reviews: Object.values(num_reviews)[0],
+        avg_rating: Object.values(avg_rating)[0],
+        category_ratings: category_ratings,
+        reviews: reviews,
+    }]
+    // console.log(JSON.stringify(results, null, 2));
+    res.json(results);
 });
-
-// (async () => {
-//     const db = new sqlite3.Database("reviews.db");
-
-//     // fetch all products
-//     let fcc_sql = `SELECT fcc_requirement, fcc_requirement_group, subject_course, subject_course2, course_title FROM fcc`;
-//     let products;
-
-//     try {
-//         products = await fetchAll(db, fcc_sql);
-//         console.log(products);
-//     } catch (err) {
-//         console.log(err);
-//     } finally {
-//         try {
-//             products.forEach((v, i) => {
-//                 const blah = v['subject_course'];
-//                 (async () => {
-//                     let courses_sql = `SELECT DISTINCT subject_course, section_credit_hours FROM courses WHERE subject_course LIKE '${blah}%'`;
-//                     const thing = await fetchAll(db, courses_sql);
-//                     console.log(thing);
-//                 })();
-//             });
-//         } catch (err) {
-//             console.log(err);
-//         } finally {
-//             db.close();
-//         }
-//     }
-// })();
 
 app.listen(PORT, () => {
     console.log("server running on", PORT);
