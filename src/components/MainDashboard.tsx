@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Search, Plus, LogOut, BookOpen } from 'lucide-react';
 import AddClassDialog from './AddClassDialogue';
 import { Button } from './ui/button';
@@ -8,11 +9,12 @@ import { ClassItem } from '../types';
 import './MainDashboard.css';
 
 interface MainDashboardProps {
-  onSelectClass: (classItem: ClassItem) => void;
-  onLogout: () => void;
+  onSelectClass?: (classItem: ClassItem) => void;
+  onLogout?: () => void;
 }
 
 export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDepartment, setSelectedDepartment] = useState<string>('all');
   const [showAddDialog, setShowAddDialog] = useState(false);
@@ -80,7 +82,14 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="header-top mb-4">
             <h1 className="text-blue-600">Class Database</h1>
-            <Button variant="outline" onClick={onLogout} className="whitespace-nowrap control-pill">
+            <Button
+              variant="outline"
+              onClick={() => {
+                if (onLogout) onLogout();
+                else navigate('/');
+              }}
+              className="whitespace-nowrap control-pill"
+            >
               <LogOut className="w-4 h-4 mr-2" />
               Logout
             </Button>
@@ -141,7 +150,10 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
             <div
               key={classItem.id}
               className="card-style bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md cursor-pointer transition-shadow p-6"
-              onClick={() => onSelectClass(classItem)}
+              onClick={() => {
+                if (onSelectClass) onSelectClass(classItem);
+                else navigate(`/reviews/${classItem.id}`);
+              }}
             >
               <div className="card-row">
                 <div className="icon-pill">
