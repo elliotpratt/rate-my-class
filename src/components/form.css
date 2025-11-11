@@ -1,0 +1,29 @@
+.form-container {
+  height: 100vw;
+  min-height: 100%;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f7ff;
+  margin: 0;
+}
+
+.form-card {
+  background: white;
+  padding: 7rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-text {
+  width: 600px;
+  height: 200px;
+  text-align: left;
+  vertical-align: top;
+  padding: 10px;
+}
