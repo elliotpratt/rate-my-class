@@ -152,7 +152,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
               className="card-style bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md cursor-pointer transition-shadow p-6"
               onClick={() => {
                 if (onSelectClass) onSelectClass(classItem);
-                else navigate(`/reviews/${classItem.id}`);
+                else navigate(`/reviews/${classItem.code}`);
               }}
             >
               <div className="card-row">
