@@ -1,4 +1,6 @@
 import Slider from '@mui/material/Slider'
+import { useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import "./form.css";
 
 function MyButton({ title }: { title: string }) {
@@ -7,22 +9,18 @@ function MyButton({ title }: { title: string }) {
   );
 }
 
-function MySlider({ title, marks }: { title: string, marks: { value: number; label: string; }[]}) {
-  return <Slider 
-          aria-label={title}
-          defaultValue={3}
-          valueLabelDisplay="auto"
-          shiftStep={0.5}
-          step={0.1}
-          min={1}
-          max={5}
-          marks={marks}
-        />
+function MySlider({ title, marks }: { title: string, marks: { value: number; label: string; }[] }) {
+  return <Slider
+    aria-label={title}
+    defaultValue={3}
+    valueLabelDisplay="auto"
+    shiftStep={0.5}
+    step={0.1}
+    min={1}
+    max={5}
+    marks={marks}
+  />
 }
-
-const TextField = () => {
-  return <textarea className="form-text" />;
-};
 
 const overallMarks = [
   { value: 1, label: 'Would not recommend' },
@@ -46,10 +44,22 @@ const workloadMarks = [
 ];
 
 function RatingForm() {
+  const { courseID } = useParams();
+  const navigate = useNavigate();
+
+  const handleCancel = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate(`/reviews/${courseID}`);
+  };
+  const handleSubmission = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate(`/reviews/${courseID}`);
+  };
+
   return (
     <div className='form-container'>
       <div className='form-card'>
-        <h1>FORM</h1>
+        <h1>FORM FOR {courseID}</h1>
         <h2>Overall rating:</h2>
         <MySlider title="Overall" marks={overallMarks} />
         {/* <MyButton title="1- Would not recommend" /> 
@@ -58,8 +68,8 @@ function RatingForm() {
         <MyButton title="4"/>
         <MyButton title="5- Would recommend" /> */}
 
-        <br/>
-        <br/>
+        <br />
+        <br />
 
         <h2>Difficulty:</h2>
         <MySlider title="Difficulty" marks={difficultyMarks} />
@@ -69,8 +79,8 @@ function RatingForm() {
         <MyButton title="4"/>
         <MyButton title="5- very hard" /> */}
 
-        <br/>
-        <br/>
+        <br />
+        <br />
 
         <h2>Learning:</h2>
         <MySlider title="Learning" marks={learningMarks} />
@@ -80,8 +90,8 @@ function RatingForm() {
         <MyButton title="4"/>
         <MyButton title="5- Learned a lot" /> */}
 
-        <br/>
-        <br/>
+        <br />
+        <br />
 
         <h2>Participation:</h2>
         <MySlider title="Participation" marks={participationMarks} />
@@ -91,8 +101,8 @@ function RatingForm() {
         <MyButton title="4"/>
         <MyButton title="5- High in class participation" /> */}
 
-        <br/>
-        <br/>
+        <br />
+        <br />
 
         <h2>Workload:</h2>
         <MySlider title="Workload" marks={workloadMarks} />
@@ -102,23 +112,26 @@ function RatingForm() {
         <MyButton title="4"/>
         <MyButton title="Heavy" /> */}
 
-        <br/>
-        <br/>
+        <br />
+        <br />
 
         <h3>Additional input </h3>
-        <TextField />
+        <textarea className="form-text" />
 
-        <br/>
-        <br/>
+        <br />
+        <br />
 
         <span>
-          <MyButton title="Cancel"/>
-          <MyButton title="Submit"/>
+          <button onClick={handleCancel}>
+            Cancel
+          </button>
+          <button onClick={handleSubmission}>
+            Submit
+          </button>
         </span>
       </div>
     </div>
   );
 }
-
 
 export default RatingForm
