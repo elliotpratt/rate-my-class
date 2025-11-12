@@ -95,4 +95,4 @@ function ReviewPage() {
   );
 }
 
-export default ReviewPage
+export default ReviewPage;
