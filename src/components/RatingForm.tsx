@@ -14,11 +14,11 @@ function MyButton({ title }: { title: string }) {
 function RatingForm() {
   const { courseID } = useParams();
   const navigate = useNavigate();
-  const [overall, setOverall] = useState<number>(3);
-  const [difficulty, setDifficulty] = useState<number>(3);
-  const [learning, setLearning] = useState<number>(3);
-  const [participation, setParticipation] = useState<number>(3);
-  const [workload, setWorkload] = useState<number>(3);
+  const [overall, setOverall] = useState<string>("3.0");
+  const [difficulty, setDifficulty] = useState<string>("3.0");
+  const [learning, setLearning] = useState<string>("3.0");
+  const [participation, setParticipation] = useState<string>("3.0");
+  const [workload, setWorkload] = useState<string>("3.0");
   const [text, setText] = useState<string>("");
 
   const overallMarks = [
@@ -43,19 +43,19 @@ function RatingForm() {
   ];
 
   const changeOverall = (event: Event, value: number) => {
-    setOverall(value);
+    setOverall(value.toFixed(1));
   }
   const changeDifficulty = (event: Event, value: number) => {
-    setDifficulty(value);
+    setDifficulty(value.toFixed(1));
   }
   const changeLearning = (event: Event, value: number) => {
-    setLearning(value);
+    setLearning(value.toFixed(1));
   }
   const changeParticipation = (event: Event, value: number) => {
-    setParticipation(value);
+    setParticipation(value.toFixed(1));
   }
   const changeWorkload = (event: Event, value: number) => {
-    setWorkload(value);
+    setWorkload(value.toFixed(1));
   }
   const getText = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setText(e.target.value)
@@ -68,24 +68,35 @@ function RatingForm() {
   const handleSubmission = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // useEffect(() => {
-    //   fetch('http://localhost:4000/api/rating', {
-    //     method: "POST",
-    //     headers: {
-    //       "Content-Type": "application/json",
-    //     },
-    //     body: JSON.stringify(rev), // send review to backend
-    //   })
-    //     .then((res) => {
-    //       if (!res.ok) {
-    //         throw new Error('Network not responding');
-    //       }
-    //       return res.json();
-    //     })
-    //     .catch((err) => {
-    //       console.error('Fetch error:', err);
-    //     });
-    // }, []);
+    const rev: Review = {
+      course: courseID ?? "",
+      review: text,
+      name: "Anonymous Student",
+      date: new Date(), // returns current date
+      professor: "Jennifer Mikels",
+      overall: overall,
+      difficulty: difficulty,
+      learning: learning,
+      participation: participation,
+      workload: workload
+    }
+
+    fetch('http://localhost:4000/api/rating', {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(rev), // send review to backend
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Network not responding');
+        }
+        return res.json();
+      })
+      .catch((err) => {
+        console.error('Fetch error:', err);
+      });
 
     navigate(`/reviews/${courseID}`);
   };
@@ -158,7 +169,7 @@ function RatingForm() {
           <button onClick={handleCancel}>
             Cancel
           </button>
-          <button onClick={(e) => handleSubmission(e, )}>
+          <button onClick={handleSubmission}>
             Submit
           </button>
         </span>

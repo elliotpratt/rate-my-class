@@ -68,6 +68,13 @@ app.post('/api/reviews', (req, res) => {
     res.json(results);
 });
 
+// receive review from form submission
+app.post('/api/rating', (req, res) => {
+    const review = Object.values(req.body).map((v) => `'${v}'`).join(', ');
+    db.prepare(`INSERT INTO review VALUES (${review})`).run();
+    res.json({ ack: "" });
+});
+
 app.listen(PORT, () => {
     console.log("server running on", PORT);
 });

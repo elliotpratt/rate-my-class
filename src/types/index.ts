@@ -16,11 +16,11 @@ export interface Review {
   name: string;
   date: Date;
   professor: string,
-  overall: number;
-  difficulty: number;
-  learning: number;
-  participation: number;
-  workload: number;
+  overall: string;
+  difficulty: string;
+  learning: string;
+  participation: string;
+  workload: string;
 }
 
 export type View = 'login' | 'dashboard' | 'reviewPage';
