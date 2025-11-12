@@ -10,7 +10,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<LoginPage />} />
       <Route path="/home" element={<MainDashboard />} />
-      <Route path="/rating" element={<RatingForm />} />
+      <Route path="/rating/:courseID" element={<RatingForm />} />
       <Route path="/reviews/:courseID" element={<ReviewPage />} />
     </Routes>
     </BrowserRouter>
