@@ -42,8 +42,9 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           department: row.fcc_requirement_group ?? row.fcc_requirement ?? 'Unknown',
           professors: row.professors ?? [''],
           description: row.description ?? '',
-          overallRating: row.overallRating ?? 0,
-          totalReviews: row.totalReviews ?? 0,
+          // backend sometimes returns avg_rating / num_reviews (see ReviewPage mapping)
+          overallRating: Number(row.overallRating ?? row.avg_rating ?? row.avgRating ?? 0),
+          totalReviews: Number(row.totalReviews ?? row.num_reviews ?? row.numReviews ?? 0),
           reviews: [],
         }));
 
@@ -178,8 +179,17 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
                 </div>
 
                 <div className="rating-block flex-shrink-0">
-                  <div className="rating-number">{classItem.overallRating.toFixed(1)}</div>
-                  <div className="rating-sub">{classItem.totalReviews} reviews</div>
+                  {((classItem.totalReviews && classItem.totalReviews > 0) || (Number(classItem.overallRating ?? 0) > 0)) ? (
+                    <>
+                      <div className="rating-number">{Number(classItem.overallRating ?? 0).toFixed(1)}</div>
+                      <div className="rating-sub">{classItem.totalReviews ? `${classItem.totalReviews} review${classItem.totalReviews !== 1 ? 's' : ''}` : 'Estimated'}</div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="rating-number muted">—</div>
+                      <div className="rating-sub">No reviews</div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
