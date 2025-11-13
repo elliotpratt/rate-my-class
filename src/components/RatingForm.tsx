@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { Review } from '../types';
+import Asynch_Prof from './ProfSelector'
+import Asynch_Class from './ClassSelector'
 import RatingSlider from './RatingSlider'
 import "./form.css";
 
@@ -105,6 +107,12 @@ function RatingForm() {
     <div className='form-container'>
       <div className='form-card'>
         <h1>FORM FOR {courseID}</h1>
+        <br />
+        <br />
+        <Asynch_Class className="form-dropdown"/>
+        <br />
+        <br />
+        <Asynch_Prof/>
         <h2>Overall rating:</h2>
         <RatingSlider title="Overall" marks={overallMarks} handleChange={changeOverall}/>
         {/* <MyButton title="1- Would not recommend" /> 
