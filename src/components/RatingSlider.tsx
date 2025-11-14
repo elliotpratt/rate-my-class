@@ -1,5 +1,4 @@
 import Slider from '@mui/material/Slider'
-import React, { useState } from "react";
 
 interface RatingSliderProps {
   title: string;

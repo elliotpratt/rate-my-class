@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { Review } from '../types';
@@ -22,6 +22,7 @@ function RatingForm() {
   const [participation, setParticipation] = useState<string>("3.0");
   const [workload, setWorkload] = useState<string>("3.0");
   const [text, setText] = useState<string>("");
+  const [prof, setProf] = useState<string | null>(null);
 
   const overallMarks = [
     { value: 1, label: 'Would not recommend' },
@@ -63,6 +64,10 @@ function RatingForm() {
     setText(e.target.value)
   }
 
+  const handleProfChange = (e: React.SyntheticEvent<Element, Event>, value: null) => {
+    e.preventDefault();
+    setProf(value);
+  };
   const handleCancel = (e: React.FormEvent) => {
     e.preventDefault();
     navigate(`/reviews/${courseID}`);
@@ -75,7 +80,7 @@ function RatingForm() {
       review: text,
       name: "Anonymous Student",
       date: new Date(), // returns current date
-      professor: "Jennifer Mikels",
+      professor: prof ?? "",
       overall: overall,
       difficulty: difficulty,
       learning: learning,
@@ -83,7 +88,7 @@ function RatingForm() {
       workload: workload
     }
 
-    fetch('http://localhost:4000/api/rating', {
+    fetch('http://localhost:4000/api/form/submit', {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -107,12 +112,12 @@ function RatingForm() {
     <div className='form-container'>
       <div className='form-card'>
         <h1>FORM FOR {courseID}</h1>
+        {/* <br />
+        <br />
+        <Asynch_Class className="form-dropdown"/> */}
         <br />
         <br />
-        <Asynch_Class className="form-dropdown"/>
-        <br />
-        <br />
-        <Asynch_Prof/>
+        <Asynch_Prof handleChange={handleProfChange}/>
         <h2>Overall rating:</h2>
         <RatingSlider title="Overall" marks={overallMarks} handleChange={changeOverall}/>
         {/* <MyButton title="1- Would not recommend" /> 
