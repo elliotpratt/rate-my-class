@@ -1,34 +1,23 @@
-import * as React from 'react';
+import React, { useState, useEffect } from "react";
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import CircularProgress from '@mui/material/CircularProgress';
 
-interface Prof {
-  title: string;
-  year: number;
+interface AsynchProfProps {
+  handleChange: (event: React.SyntheticEvent<Element, Event>, value: null) => void;
 }
 
-function sleep(duration: number): Promise<void> {
-  return new Promise<void>((resolve) => {
-    setTimeout(() => {
-      resolve();
-    }, duration);
-  });
-}
-
-export default function Asynch_Prof() {
-  const [open, setOpen] = React.useState(false);
-  const [options, setOptions] = React.useState<readonly Prof[]>([]);
-  const [loading, setLoading] = React.useState(false);
+export default function Asynch_Prof({ handleChange }: AsynchProfProps) {
+  const [open, setOpen] = useState(false);
+  const [options, setOptions] = useState<readonly []>([]);
+  const [loading, setLoading] = useState(false);
+  const [profs, setProfs] = useState<[]>([]);
 
   const handleOpen = () => {
     setOpen(true);
     (async () => {
-      setLoading(true);
-      await sleep(1e3); // For demo purposes.
       setLoading(false);
-
-      setOptions([...topProf]);
+      setOptions([...profs]);
     })();
   };
 
@@ -37,14 +26,33 @@ export default function Asynch_Prof() {
     setOptions([]);
   };
 
+  useEffect(() => {
+      fetch('http://localhost:4000/api/form/professors')
+        .then((res) => {
+          if (!res.ok) {
+            throw new Error('Network not responding');
+          }
+          return res.json();
+        })
+        .then((data) => {
+          // Map backend rows to ClassItem; backend provides fields like subject_course and course_title.
+          const professors = (data.profs || []);
+          setProfs(professors);
+        })
+        .catch((err) => {
+          console.error('Fetch error:', err);
+        });
+    }, []);
+
   return (
     <Autocomplete
       sx={{ width: 300 }}
       open={open}
       onOpen={handleOpen}
       onClose={handleClose}
-      isOptionEqualToValue={(option, value) => option.title === value.title}
-      getOptionLabel={(option) => option.title}
+      onChange={handleChange}
+      isOptionEqualToValue={(option, value) => option === value}
+      getOptionLabel={(option) => option}
       options={options}
       loading={loading}
       renderInput={(params) => (
@@ -67,54 +75,3 @@ export default function Asynch_Prof() {
     />
   );
 }
-
-// Top films as rated by IMDb users. http://www.imdb.com/chart/top
-const topProf = [ //update for the profs
-  { title: 'The Shawshank Redemption', year: 1994 },
-  { title: 'The Godfather', year: 1972 },
-  { title: 'The Godfather: Part II', year: 1974 },
-  { title: 'The Dark Knight', year: 2008 },
-  { title: '12 Angry Men', year: 1957 },
-  { title: "Schindler's List", year: 1993 },
-  { title: 'Pulp Fiction', year: 1994 },
-  {
-    title: 'The Lord of the Rings: The Return of the King',
-    year: 2003,
-  },
-  { title: 'The Good, the Bad and the Ugly', year: 1966 },
-  { title: 'Fight Club', year: 1999 },
-  {
-    title: 'The Lord of the Rings: The Fellowship of the Ring',
-    year: 2001,
-  },
-  {
-    title: 'Star Wars: Episode V - The Empire Strikes Back',
-    year: 1980,
-  },
-  { title: 'Forrest Gump', year: 1994 },
-  { title: 'Inception', year: 2010 },
-  {
-    title: 'The Lord of the Rings: The Two Towers',
-    year: 2002,
-  },
-  { title: "One Flew Over the Cuckoo's Nest", year: 1975 },
-  { title: 'Goodfellas', year: 1990 },
-  { title: 'The Matrix', year: 1999 },
-  { title: 'Seven Samurai', year: 1954 },
-  {
-    title: 'Star Wars: Episode IV - A New Hope',
-    year: 1977,
-  },
-  { title: 'City of God', year: 2002 },
-  { title: 'Se7en', year: 1995 },
-  { title: 'The Silence of the Lambs', year: 1991 },
-  { title: "It's a Wonderful Life", year: 1946 },
-  { title: 'Life Is Beautiful', year: 1997 },
-  { title: 'The Usual Suspects', year: 1995 },
-  { title: 'Léon: The Professional', year: 1994 },
-  { title: 'Spirited Away', year: 2001 },
-  { title: 'Saving Private Ryan', year: 1998 },
-  { title: 'Once Upon a Time in the West', year: 1968 },
-  { title: 'American History X', year: 1998 },
-  { title: 'Interstellar', year: 2014 },
-];

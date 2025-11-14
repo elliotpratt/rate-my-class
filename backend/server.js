@@ -15,11 +15,22 @@ db.pragma('journal_mode = WAL');
 app.get('/api/main', (req, res) => {
     const this_date = new Date();
     const this_year = this_date.getFullYear();
-    let results = db.prepare(`SELECT fcc_requirement, fcc_requirement_group, subject_course, subject_course2, course_title FROM fcc`).all();
+    let results = db.prepare(
+        `SELECT fcc_requirement, fcc_requirement_group, 
+        subject_course, subject_course2, course_title FROM fcc`
+    ).all();
     results.forEach(item => {
-        const avg_rating = db.prepare(`SELECT AVG(overall) FROM review WHERE course LIKE '${item.subject_course}%'`).get();
-        const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course LIKE '${item.subject_course}%'`).get();
-        const professors = db.prepare(`SELECT DISTINCT primary_instructor_name FROM courses WHERE academic_year > '${this_year-5}' AND subject_course LIKE '${item.subject_course}%' ORDER BY term DESC`).all();
+        const avg_rating = db.prepare(
+            `SELECT AVG(overall) FROM review WHERE course LIKE '${item.subject_course}%'`
+        ).get();
+        const num_reviews = db.prepare(
+            `SELECT COUNT(*) FROM review WHERE course LIKE '${item.subject_course}%'`
+        ).get();
+        const professors = db.prepare(
+            `SELECT DISTINCT primary_instructor_name FROM courses 
+            WHERE academic_year > '${this_year-5}' AND 
+            subject_course LIKE '${item.subject_course}%' ORDER BY term DESC`
+        ).all();
         const prof_list = professors.map((v) => v.primary_instructor_name).filter(Boolean);
         const formatted_prof_list = prof_list.map((v) => {
             const arr = v.split(", ");
@@ -43,18 +54,31 @@ app.post('/api/reviews', (req, res) => {
     const this_date = new Date();
     const this_year = this_date.getFullYear();
     const class_id = req.body.id;
-    const class_title = db.prepare(`SELECT course_title FROM fcc WHERE subject_course LIKE '${class_id}%'`).get();
-    const num_reviews = db.prepare(`SELECT COUNT(*) FROM review WHERE course LIKE '${class_id}%'`).get();
-    const avg_rating = db.prepare(`SELECT AVG(overall) FROM review WHERE course LIKE '${class_id}%'`).get();
-    const professors = db.prepare(`SELECT DISTINCT primary_instructor_name FROM courses WHERE course LIKE '${class_id}%' AND academic_year > ${this_year-5}`).all();
+    const class_title = db.prepare(
+        `SELECT course_title FROM fcc WHERE subject_course LIKE '${class_id}%'`
+    ).get();
+    const num_reviews = db.prepare(
+        `SELECT COUNT(*) FROM review WHERE course LIKE '${class_id}%'`
+    ).get();
+    const avg_rating = db.prepare(
+        `SELECT AVG(overall) FROM review WHERE course LIKE '${class_id}%'`
+    ).get();
+    const professors = db.prepare(
+        `SELECT DISTINCT primary_instructor_name FROM courses 
+        WHERE course LIKE '${class_id}%' AND academic_year > ${this_year-5}`
+    ).all();
 
     const ratings = ["difficulty", "learning", "participation", "workload"];
     const category_ratings = ratings.map(category => {
-        const rating = db.prepare(`SELECT AVG(${category}) FROM review WHERE course LIKE '${class_id}%'`).get();
+        const rating = db.prepare(
+            `SELECT AVG(${category}) FROM review WHERE course LIKE '${class_id}%'`
+        ).get();
         return Object.values(rating)[0];
     });
 
-    const reviews = db.prepare(`SELECT * FROM review WHERE course LIKE '${class_id}%'`).all();
+    const reviews = db.prepare(
+        `SELECT * FROM review WHERE course LIKE '${class_id}%'`
+    ).all();
 
     let results = [{
         subject_course: class_id,
@@ -69,10 +93,29 @@ app.post('/api/reviews', (req, res) => {
 });
 
 // receive review from form submission
-app.post('/api/rating', (req, res) => {
+app.post('/api/form/submit', (req, res) => {
     const review = Object.values(req.body).map((v) => `'${v}'`).join(', ');
     db.prepare(`INSERT INTO review VALUES (${review})`).run();
     res.json({ ack: "" });
+});
+
+// send professors to display on form
+app.get('/api/form/professors', (req, res) => {
+    const this_date = new Date();
+    const this_year = this_date.getFullYear();
+    const professors = db.prepare(
+        `SELECT DISTINCT primary_instructor_name FROM courses 
+        WHERE academic_year > '${this_year-5}' ORDER BY primary_instructor_name ASC`
+    ).all();
+    const prof_list = professors.map((v) => v.primary_instructor_name).filter(Boolean);
+    const formatted_prof_list = prof_list.map((v) => {
+        const arr = v.split(", ");
+        if (arr.length == 2) {
+            return `${arr[1]} ${arr[0]}`;
+        }
+        return arr[0];
+    });
+    res.json({profs: formatted_prof_list});
 });
 
 app.listen(PORT, () => {
