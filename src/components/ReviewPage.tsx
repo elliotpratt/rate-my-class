@@ -57,7 +57,7 @@ function ReviewPage() {
           description: row.description ?? '',
           overallRating: row.avg_rating ?? 0,
           totalReviews: row.num_reviews ?? 0,
-          reviews: rev_mapped,
+          reviews: rev_mapped.sort( (a, b) => b.date.getTime() - a.date.getTime() ),  // sorts the reviews by date
         }));
         setReviews(mapped);
         setLoading(false);
