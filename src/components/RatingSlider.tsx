@@ -18,6 +18,7 @@ function RatingSlider({ title, marks, handleChange }: RatingSliderProps) {
     marks={marks}
     valueLabelFormat={(val, idx) => val.toFixed(1)}
     onChange={handleChange}
+    color="custom"
   />
 }
 

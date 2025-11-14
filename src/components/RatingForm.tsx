@@ -111,7 +111,7 @@ function RatingForm() {
   return (
     <div className='form-container'>
       <div className='form-card'>
-        <h1>FORM FOR {courseID}</h1>
+        <h1 className='form-title'>Review Form for {courseID}</h1>
         {/* <br />
         <br />
         <Asynch_Class className="form-dropdown"/> */}
@@ -178,14 +178,14 @@ function RatingForm() {
         <br />
         <br />
 
-        <span>
-          <button onClick={handleCancel}>
+        <div className='form-buttons'>
+          <button className='form-cancel' onClick={handleCancel}>
             Cancel
           </button>
-          <button onClick={handleSubmission}>
+          <button className='form-submit' onClick={handleSubmission}>
             Submit
           </button>
-        </span>
+        </div>
       </div>
     </div>
   );
