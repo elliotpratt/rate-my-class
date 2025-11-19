@@ -23,6 +23,7 @@ function RatingForm() {
   const [workload, setWorkload] = useState<string>("3.0");
   const [text, setText] = useState<string>("");
   const [prof, setProf] = useState<string | null>(null);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const overallMarks = [
     { value: 1, label: 'Would not recommend' },
@@ -182,10 +183,40 @@ function RatingForm() {
           <button className='form-cancel' onClick={handleCancel}>
             Cancel
           </button>
-          <button className='form-submit' onClick={handleSubmission}>
+          <button
+            className='form-submit'
+            onClick={(e) => {
+              e.preventDefault();
+              setShowConfirm(true); // opens popup
+            }}
+          >
             Submit
           </button>
         </div>
+{showConfirm && (
+  <div className="modal-overlay">
+    <div className="modal-card">
+      <h3>Are you sure you want to add this review?</h3>
+
+      <div className="modal-buttons">
+        <button
+          className="modal-cancel"
+          onClick={() => setShowConfirm(false)}
+        >
+          Cancel
+        </button>
+
+        <button
+          className="modal-confirm"
+          onClick={handleSubmission}
+        >
+          Yes, submit
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
       </div>
     </div>
   );
