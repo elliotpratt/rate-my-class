@@ -104,10 +104,10 @@
 }
 
 .modal-cancel {
-  background: #e5e7eb; /* light gray */
+  background: #5f5f60; /* light gray */
 }
 
 .modal-confirm {
-  background: #4f46e5; /* indigo */
+  background: #2563eb; /* indigo */
   color: white;
 }
