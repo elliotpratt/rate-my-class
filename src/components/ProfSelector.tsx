@@ -5,13 +5,13 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 interface AsynchProfProps {
   handleChange: (event: React.SyntheticEvent<Element, Event>, value: null) => void;
+  profs: [];
 }
 
-export default function Asynch_Prof({ handleChange }: AsynchProfProps) {
+export default function Asynch_Prof({ handleChange, profs }: AsynchProfProps) {
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState<readonly []>([]);
   const [loading, setLoading] = useState(false);
-  const [profs, setProfs] = useState<[]>([]);
 
   const handleOpen = () => {
     setOpen(true);
@@ -25,24 +25,6 @@ export default function Asynch_Prof({ handleChange }: AsynchProfProps) {
     setOpen(false);
     setOptions([]);
   };
-
-  useEffect(() => {
-      fetch('http://localhost:4000/api/form/professors')
-        .then((res) => {
-          if (!res.ok) {
-            throw new Error('Network not responding');
-          }
-          return res.json();
-        })
-        .then((data) => {
-          // Map backend rows to ClassItem; backend provides fields like subject_course and course_title.
-          const professors = (data.profs || []);
-          setProfs(professors);
-        })
-        .catch((err) => {
-          console.error('Fetch error:', err);
-        });
-    }, []);
 
   return (
     <Autocomplete

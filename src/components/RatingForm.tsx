@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { Review } from '../types';
@@ -23,6 +23,7 @@ function RatingForm() {
   const [workload, setWorkload] = useState<string>("3.0");
   const [text, setText] = useState<string>("");
   const [prof, setProf] = useState<string | null>(null);
+  const [professors, setProfessors] = useState<[]>([]);
 
   const overallMarks = [
     { value: 1, label: 'Would not recommend' },
@@ -108,6 +109,25 @@ function RatingForm() {
     navigate(`/reviews/${courseID}`);
   };
 
+  // get list of possible professors from backend
+  useEffect(() => {
+    fetch('http://localhost:4000/api/form/professors')
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Network not responding');
+        }
+        return res.json();
+      })
+      .then((data) => {
+        // Map backend rows to ClassItem; backend provides fields like subject_course and course_title.
+        const professors = (data.profs || []);
+        setProfessors(professors);
+      })
+      .catch((err) => {
+        console.error('Fetch error:', err);
+      });
+  }, []);
+
   return (
     <div className='form-container'>
       <div className='form-card'>
@@ -117,7 +137,7 @@ function RatingForm() {
         <Asynch_Class className="form-dropdown"/> */}
         <br />
         <br />
-        <Asynch_Prof handleChange={handleProfChange}/>
+        <Asynch_Prof handleChange={handleProfChange} profs={professors}/>
         <h2>Overall rating:</h2>
         <RatingSlider title="Overall" marks={overallMarks} handleChange={changeOverall}/>
         {/* <MyButton title="1- Would not recommend" /> 
