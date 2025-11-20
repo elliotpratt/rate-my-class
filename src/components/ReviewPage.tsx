@@ -4,11 +4,14 @@ import ReviewCard from "./ReviewCard";
 import { ClassItem } from "../types";
 import { Review } from "../types";
 import { useNavigate } from "react-router-dom";
+import Asynch_Prof from './ProfSelector'
 
 function ReviewPage() {
   const { courseID } = useParams();
   const [classReviews, setReviews] = useState<ClassItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [prof, setProf] = useState<string | null>(null);
+  const [professors, setProfessors] = useState<[]>([]);
   const navigate = useNavigate();
 
   const handleBackButton = (e: React.FormEvent) => {
@@ -18,6 +21,10 @@ function ReviewPage() {
   const handleFormButton = (e: React.FormEvent, classID: string) => {
     e.preventDefault();
     navigate(`/rating/${classID}`);
+  };
+  const handleProfChange = (e: React.SyntheticEvent<Element, Event>, value: null) => {
+    e.preventDefault();
+    setProf(value);
   };
 
   useEffect(() => {
@@ -61,6 +68,10 @@ function ReviewPage() {
         }));
         setReviews(mapped);
         setLoading(false);
+        let profs = data[0].reviews.map((v: any) => v.professor ?? "");
+        let uniqueProfSet = new Set(profs);
+        let uniqueProfs: any = [...uniqueProfSet];
+        setProfessors(uniqueProfs);
       })
       .catch((err) => {
         console.error('Fetch error:', err);
@@ -86,8 +97,10 @@ function ReviewPage() {
       </button>
       <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
       <h1>Rating: {classReviews[0].overallRating.toFixed(1)}</h1>
+      <Asynch_Prof handleChange={handleProfChange} profs={professors} />
       <ul>
         {classReviews[0].reviews.map((review) => (
+          review.professor === (prof ?? review.professor) &&
           <ReviewCard rev={review} />
         ))}
       </ul>
