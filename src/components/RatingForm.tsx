@@ -158,7 +158,7 @@ function RatingForm() {
         <RatingSlider title="Workload" marks={workloadMarks} handleChange={changeWorkload}/>
 
         <h3 className="input-title">Additional Input</h3>
-        <textarea placeholder="Write your review" onChange={getText} className="form-text" />
+        <textarea placeholder="Write your review" onChange={getText} className="form-text" maxLength={1000}/>
 
         <div className='form-buttons'>
           <button className='form-cancel' onClick={handleCancel}>
