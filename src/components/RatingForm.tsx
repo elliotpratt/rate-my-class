@@ -18,6 +18,7 @@ function RatingForm() {
   const [prof, setProf] = useState<string | null>(null);
   const [professors, setProfessors] = useState<[]>([]);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [incomplete, setIncomplete] = useState(false);
 
   const overallMarks = [
     { value: 1, label: 'Would not recommend' },
@@ -62,6 +63,9 @@ function RatingForm() {
   const handleProfChange = (e: React.SyntheticEvent<Element, Event>, value: null) => {
     e.preventDefault();
     setProf(value);
+    if (value) {
+      setIncomplete(false);
+    }
   };
   const handleCancel = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,6 +73,13 @@ function RatingForm() {
   };
   const handleSubmission = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (prof === null) {
+      setIncomplete(true);
+      setShowConfirm(false);
+      window.scrollTo(0,0);
+      return;
+    }
 
     const rev: Review = {
       course: courseID ?? "",
@@ -126,6 +137,9 @@ function RatingForm() {
     <div className='form-container'>
       <div className='form-card'>
         <h1 className='form-title'>Review Form for {courseID}</h1>
+        {incomplete && (
+          <p className="form-incomplete">* Please fill out the required field:</p>
+        )}
         <Asynch_Prof handleChange={handleProfChange} profs={professors}/>
 
         <h2 className="rating-title">Overall rating:</h2>
