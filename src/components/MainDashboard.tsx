@@ -40,11 +40,10 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           code: row.subject_course ?? row.subject_course2 ?? 'UNKNOWN',
           name: row.course_title ?? row.subject_course ?? 'No title',
           department: row.fcc_requirement_group ?? row.fcc_requirement ?? 'Unknown',
-          professors: row.professors ?? [''],
-          description: row.description ?? '',
+          professors: row.professors ?? [],
           // backend sometimes returns avg_rating / num_reviews (see ReviewPage mapping)
-          overallRating: Number(row.overallRating ?? row.avg_rating ?? row.avgRating ?? 0),
-          totalReviews: Number(row.totalReviews ?? row.num_reviews ?? row.numReviews ?? 0),
+          overallRating: Number(row.avg_rating ?? 0),
+          totalReviews: Number(row.num_reviews ?? 0),
           reviews: [],
         }));
 
@@ -67,9 +66,8 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
   const filteredClasses = classes.filter((classItem) => {
     const matchesSearch = 
       classItem.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      classItem.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
       // classItem.professors.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      classItem.description.toLowerCase().includes(searchQuery.toLowerCase());
+      classItem.code.toLowerCase().includes(searchQuery.toLowerCase());
     
     const matchesDepartment = selectedDepartment === 'all' || classItem.department === selectedDepartment;
     
@@ -173,9 +171,6 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
                   <span className="inline-block px-2 py-0.5 text-xs bg-gray-200 text-gray-800 rounded">
                     {classItem.department}
                   </span>
-                  {classItem.description && (
-                    <p className="text-sm text-gray-600 mt-3">{classItem.description}</p>
-                  )}
                 </div>
 
                 <div className="rating-block flex-shrink-0">

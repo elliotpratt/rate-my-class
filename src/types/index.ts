@@ -4,7 +4,6 @@ export interface ClassItem {
   name: string;
   department: string;
   professors: string[];
-  description: string;
   overallRating: number;
   totalReviews: number;
   reviews: Review[];

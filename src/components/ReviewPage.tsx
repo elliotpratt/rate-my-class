@@ -8,7 +8,7 @@ import Asynch_Prof from './ProfSelector'
 
 function ReviewPage() {
   const { courseID } = useParams();
-  const [classReviews, setReviews] = useState<ClassItem[]>([]);
+  const [classInfo, setClass] = useState<ClassItem | null>(null);
   const [loading, setLoading] = useState(true);
   const [prof, setProf] = useState<string | null>(null);
   const [professors, setProfessors] = useState<[]>([]);
@@ -42,12 +42,12 @@ function ReviewPage() {
         return res.json();
       })
       .then((data) => {
-        // Map backend rows to ClassItem; backend provides fields like subject_course and course_title.
-        const rev_mapped: Review[] = (data[0].reviews || []).map((v: any) => ({
+        const course = data[0];
+        const rev_mapped: Review[] = (course.reviews || []).map((v: any) => ({
           course: v.course ?? "Unknown",
           review: v.review ?? "",
           name: v.name ?? "Anonymous Student",
-          date: new Date(v.date) ?? new Date(2025, 1, 1),
+          date: new Date(v.date) ?? new Date(),
           professor: v.professor ?? "",
           overall: v.overall ?? 0,
           difficulty: v.difficulty ?? 0,
@@ -55,22 +55,21 @@ function ReviewPage() {
           participation: v.participation ?? 0,
           workload: v.workload ?? 0,
         }));
-        const mapped: ClassItem[] = (data || []).map((row: any, idx: number) => ({
-          id: row.id ?? idx,
-          code: row.subject_course ?? 'UNKNOWN',
-          name: row.course_title ?? 'No title',
-          department: 'Unknown',
-          professor: row.professor ?? 'TBA',
-          description: row.description ?? '',
-          overallRating: row.avg_rating ?? 0,
-          totalReviews: row.num_reviews ?? 0,
-          reviews: rev_mapped.sort( (a, b) => b.date.getTime() - a.date.getTime() ),  // sorts the reviews by date
-        }));
-        setReviews(mapped);
+        // Map backend rows to ClassItem; backend provides fields like subject_course and course_title.
+        const mapped: ClassItem = {
+          id: course.id ?? 0,
+          code: course.subject_course ?? 'Unknown',
+          name: course.course_title ?? 'No title',
+          department: course.fcc_requirement_group ?? 'Unknown',
+          professors: course.professors ?? [],
+          overallRating: course.avg_rating ?? 0,
+          totalReviews: course.num_reviews ?? 0,
+          reviews: rev_mapped.sort((a, b) => b.date.getTime() - a.date.getTime()),  // sorts the reviews by date
+        };
+        setClass(mapped);
         setLoading(false);
-        let profs = data[0].reviews.map((v: any) => v.professor ?? "");
-        let uniqueProfSet = new Set(profs);
-        let uniqueProfs: any = [...uniqueProfSet];
+        const profs = course.reviews.map((v: any) => v.professor ?? "");
+        const uniqueProfs: any = [...(new Set(profs))];
         setProfessors(uniqueProfs);
       })
       .catch((err) => {
@@ -91,19 +90,25 @@ function ReviewPage() {
       >
         ← Back to Dashboard
       </button>
-      <h1 className="text-2xl font-bold mb-4">{classReviews[0].code} - {classReviews[0].name}</h1>
-      <button onClick={(e) => handleFormButton(e, classReviews[0].code)}>
-        Add a review
-      </button>
-      <h1>Number of reviews: {classReviews[0].totalReviews}</h1>
-      <h1>Rating: {classReviews[0].overallRating.toFixed(1)}</h1>
-      <Asynch_Prof handleChange={handleProfChange} profs={professors} />
-      <ul>
-        {classReviews[0].reviews.map((review) => (
-          review.professor === (prof ?? review.professor) &&
-          <ReviewCard rev={review} />
-        ))}
-      </ul>
+
+      {classInfo && (
+        <div>
+          <h1 className="text-2xl font-bold mb-4">{classInfo.code} - {classInfo.name}</h1>
+          <button onClick={(e) => handleFormButton(e, classInfo.code)}>
+            Add a review
+          </button>
+          <h1>Number of reviews: {classInfo.totalReviews}</h1>
+          <h1>Rating: {classInfo.overallRating.toFixed(1)}</h1>
+          <Asynch_Prof handleChange={handleProfChange} profs={professors} />
+          <ul>
+            {classInfo.reviews.map((review) => (
+              review.professor === (prof ?? review.professor) &&
+              <ReviewCard rev={review} />
+            ))}
+          </ul>
+        </div>
+      )}
+
     </div>
   );
 }

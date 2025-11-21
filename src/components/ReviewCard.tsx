@@ -1,6 +1,4 @@
-import React from "react";
 import "./reviewCard.css";
-import { read } from "fs";
 import { Review } from '../types';
 
 function ReviewCard({ rev }: { rev: Review }) {

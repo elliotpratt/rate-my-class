@@ -3,15 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { Review } from '../types';
 import Asynch_Prof from './ProfSelector'
-import Asynch_Class from './ClassSelector'
 import RatingSlider from './RatingSlider'
 import "./form.css";
-
-function MyButton({ title }: { title: string }) {
-  return (
-    <button>{title}</button>
-  );
-}
 
 function RatingForm() {
   const { courseID } = useParams();
@@ -133,71 +126,25 @@ function RatingForm() {
     <div className='form-container'>
       <div className='form-card'>
         <h1 className='form-title'>Review Form for {courseID}</h1>
-        {/* <br />
-        <br />
-        <Asynch_Class className="form-dropdown"/> */}
-        <br />
-        <br />
         <Asynch_Prof handleChange={handleProfChange} profs={professors}/>
-        <h2>Overall rating:</h2>
+
+        <h2 className="rating-title">Overall rating:</h2>
         <RatingSlider title="Overall" marks={overallMarks} handleChange={changeOverall}/>
-        {/* <MyButton title="1- Would not recommend" /> 
-        <MyButton title="2"/>
-        <MyButton title="3"/>
-        <MyButton title="4"/>
-        <MyButton title="5- Would recommend" /> */}
 
-        <br />
-        <br />
-
-        <h2>Difficulty:</h2>
+        <h2 className="rating-title">Difficulty:</h2>
         <RatingSlider title="Difficulty" marks={difficultyMarks} handleChange={changeDifficulty}/>
-        {/* <MyButton title="1- easy" /> 
-        <MyButton title="2"/>
-        <MyButton title="3"/>
-        <MyButton title="4"/>
-        <MyButton title="5- very hard" /> */}
 
-        <br />
-        <br />
-
-        <h2>Learning:</h2>
+        <h2 className="rating-title">Learning:</h2>
         <RatingSlider title="Learning" marks={learningMarks} handleChange={changeLearning}/>
-        {/* <MyButton title="1- Learned nothing" /> 
-        <MyButton title="2"/>
-        <MyButton title="3"/>
-        <MyButton title="4"/>
-        <MyButton title="5- Learned a lot" /> */}
 
-        <br />
-        <br />
-
-        <h2>Participation:</h2>
+        <h2 className="rating-title">Participation:</h2>
         <RatingSlider title="Participation" marks={participationMarks} handleChange={changeParticipation}/>
-        {/* <MyButton title="1- Low in class participation" /> 
-        <MyButton title="2"/>
-        <MyButton title="3"/>
-        <MyButton title="4"/>
-        <MyButton title="5- High in class participation" /> */}
 
-        <br />
-        <br />
-
-        <h2>Workload:</h2>
+        <h2 className="rating-title">Workload:</h2>
         <RatingSlider title="Workload" marks={workloadMarks} handleChange={changeWorkload}/>
-        {/* <MyButton title="1- Light" /> 
-        <MyButton title="2"/>
-        <MyButton title="3"/>
-        <MyButton title="4"/>
-        <MyButton title="Heavy" /> */}
 
-        <br />
-        <br />
-
-        <h3>Additional input </h3>
+        <h3 className="input-title">Additional Input</h3>
         <textarea placeholder="Write your review" onChange={getText} className="form-text" />
-        <br />
-        <br />
 
         <div className='form-buttons'>
           <button className='form-cancel' onClick={handleCancel}>
@@ -213,29 +160,30 @@ function RatingForm() {
             Submit
           </button>
         </div>
-{showConfirm && (
-  <div className="modal-overlay">
-    <div className="modal-card">
-      <h3>Are you sure you want to add this review?</h3>
+        
+        {showConfirm && (
+          <div className="modal-overlay">
+            <div className="modal-card">
+              <h3>Are you sure you want to add this review?</h3>
 
-      <div className="modal-buttons">
-        <button
-          className="modal-cancel"
-          onClick={() => setShowConfirm(false)}
-        >
-          Cancel
-        </button>
+              <div className="modal-buttons">
+                <button
+                  className="modal-cancel"
+                  onClick={() => setShowConfirm(false)}
+                >
+                  Cancel
+                </button>
 
-        <button
-          className="modal-confirm"
-          onClick={handleSubmission}
-        >
-          Yes, submit
-        </button>
-      </div>
-    </div>
-  </div>
-)}
+                <button
+                  className="modal-confirm"
+                  onClick={handleSubmission}
+                >
+                  Yes, submit
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
       </div>
     </div>
