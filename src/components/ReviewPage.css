@@ -1,0 +1,262 @@
+/* Review Page Container */
+.review-page {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Header */
+.review-page-header {
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  color: #2563eb;
+  font-size: 0.875rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.back-button:hover {
+  color: #1d4ed8;
+}
+
+.review-page-link {
+  color: #2563eb;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.review-page-link:hover {
+  color: #1d4ed8;
+}
+
+/* Main Container */
+.review-page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Grid Layout */
+.review-page-grid {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Sidebar */
+.sidebar {
+  grid-column: span 1;
+  position: sticky;
+  top: 1.5rem;
+  align-self: flex-start;
+}
+
+.sidebar-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+}
+
+.course-code {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  color: #111827;
+}
+
+.course-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #111827;
+}
+
+.course-department {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0 0 1rem 0;
+}
+
+.course-description {
+  font-size: 0.875rem;
+  color: #374151;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.5;
+}
+
+/* Overall Rating Section */
+.overall-rating-section {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 1.5rem;
+}
+
+.overall-rating-number {
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 0.25rem;
+  color: #111827;
+}
+
+.overall-rating-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #111827;
+}
+
+.overall-rating-count {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* Submit Button */
+.submit-review-button {
+  width: 100%;
+  background-color: #111827;
+  color: white;
+  padding: 0.625rem 1rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: background-color 0.2s;
+}
+
+.submit-review-button:hover {
+  background-color: #1f2937;
+}
+
+/* Professor Selector */
+.professor-selector {
+  margin-bottom: 1.5rem;
+}
+
+/* Rating Breakdown */
+.rating-breakdown {
+  margin-top: 1rem;
+}
+
+.rating-breakdown-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  color: #111827;
+}
+
+.rating-bar {
+  margin-bottom: 1rem;
+}
+
+.rating-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.rating-bar-label {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.rating-bar-value {
+  font-size: 0.875rem;
+  color: #111827;
+}
+
+.rating-bar-track {
+  width: 100%;
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  height: 0.5rem;
+  overflow: hidden;
+}
+
+.rating-bar-fill {
+  background-color: #111827;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* Reviews Section */
+.reviews-section {
+  grid-column: span 1;
+}
+
+.reviews-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  color: #111827;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.no-reviews {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Loading State */
+.loading-container {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-container p {
+  color: #6b7280;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .review-page-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    grid-column: span 1;
+  }
+  
+  .reviews-section {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .review-page-container {
+    padding: 1rem;
+  }
+  
+  .sidebar-card {
+    padding: 1rem;
+  }
+}
