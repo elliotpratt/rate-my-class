@@ -3,13 +3,31 @@ import { useNavigate } from "react-router-dom";
 import "./login.css"; // we'll add a few lines there
 
 function LoginPage() {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    navigate("/home");
+    setError(null);
+    try {
+      const res = await fetch("http://localhost:4000/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.error || "Login failed");
+        return;
+      }
+      // TODO: persist auth token/session when added
+      navigate("/home");
+    } catch (err) {
+      console.error(err);
+      setError("Network error");
+    }
   };
 
   return (
@@ -19,12 +37,13 @@ function LoginPage() {
         <p className="subtitle">Login to access class reviews</p>
 
         <form onSubmit={handleLogin}>
-          <label>Username</label>
+          <label>Email</label>
           <input
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="Enter your username"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            required
           />
           <label>Password</label>
           <input
@@ -32,12 +51,15 @@ function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
+            required
           />
           <button type="submit">Login</button>
         </form>
 
+        {error && <p style={{ color: "#ef4444", marginTop: 12 }}>{error}</p>}
+
         <p className="signup">
-          Don’t have an account? <a href="#">Sign up</a>
+          Don’t have an account? <a href="/signup">Sign up</a>
         </p>
       </div>
     </div>

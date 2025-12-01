@@ -1,10 +1,20 @@
 import Database from "better-sqlite3";
 import express from "express";
 import cors from "cors";
+import dotenv from 'dotenv';
 
+// load env (PG_URI etc.) as early as possible
+dotenv.config();
+
+import { createRequire } from 'module';
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+// auth routes (register/login) — import after env is loaded
+const authModule = await import('./routes/auth.js');
+const authRouter = authModule.default;
+app.use('/api/auth', authRouter);
 
 const PORT = 4000;
 const db = new Database("reviews.db");

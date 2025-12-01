@@ -1,4 +1,5 @@
 import LoginPage from './components/loginPage';
+import SignupPage from './components/SignupPage';
 import MainDashboard from './components/MainDashboard';
 import ReviewPage from './components/ReviewPage';
 import RatingForm from './components/RatingForm';
@@ -10,6 +11,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<LoginPage />} />
       <Route path="/home" element={<MainDashboard />} />
+      <Route path="/signup" element={<SignupPage />} />
       <Route path="/rating/:courseID" element={<RatingForm />} />
       <Route path="/reviews/:courseID" element={<ReviewPage />} />
     </Routes>
