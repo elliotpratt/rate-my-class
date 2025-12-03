@@ -2,7 +2,7 @@ export interface ClassItem {
   id: number;
   code: string;
   name: string;
-  department: string;
+  department: string[];
   professors: string[];
   overallRating: number;
   totalReviews: number;

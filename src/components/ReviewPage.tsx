@@ -60,8 +60,8 @@ function ReviewPage() {
           id: course.id ?? 0,
           code: course.subject_course ?? 'Unknown',
           name: course.course_title ?? 'No title',
-          department: course.fcc_requirement_group ?? 'Unknown',
-          professors: course.professors ?? [],
+          department: course.fcc_requirement_group ?? [],
+          professors: course.professors ?? [], //FIXME - not sending profs
           overallRating: course.avg_rating ?? 0,
           totalReviews: course.num_reviews ?? 0,
           reviews: rev_mapped.sort((a, b) => b.date.getTime() - a.date.getTime()),
@@ -104,16 +104,16 @@ function ReviewPage() {
       let count = 0;
 
       classInfo.reviews.forEach(review => {
-        if (review.difficulty && !isNaN(review.difficulty)) {
+        if (review.difficulty) {
           difficultySum += Number(review.difficulty);
         }
-        if (review.learning && !isNaN(review.learning)) {
+        if (review.learning) {
           learningSum += Number(review.learning);
         }
-        if (review.participation && !isNaN(review.participation)) {
+        if (review.participation) {
           participationSum += Number(review.participation);
         }
-        if (review.workload && !isNaN(review.workload)) {
+        if (review.workload) {
           workloadSum += Number(review.workload);
         }
         count++;
@@ -137,16 +137,16 @@ function ReviewPage() {
     let count = 0;
 
     filtered.forEach(review => {
-      if (review.difficulty && !isNaN(review.difficulty)) {
+      if (review.difficulty) {
         difficultySum += Number(review.difficulty);
       }
-      if (review.learning && !isNaN(review.learning)) {
+      if (review.learning) {
         learningSum += Number(review.learning);
       }
-      if (review.participation && !isNaN(review.participation)) {
+      if (review.participation) {
         participationSum += Number(review.participation);
       }
-      if (review.workload && !isNaN(review.workload)) {
+      if (review.workload) {
         workloadSum += Number(review.workload);
       }
       count++;

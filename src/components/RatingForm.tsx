@@ -124,7 +124,6 @@ function RatingForm() {
         return res.json();
       })
       .then((data) => {
-        // Map backend rows to ClassItem; backend provides fields like subject_course and course_title.
         const professors = (data.profs || []);
         setProfessors(professors);
       })

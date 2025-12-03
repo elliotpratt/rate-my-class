@@ -39,7 +39,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           id: row.id ?? idx,
           code: row.subject_course ?? row.subject_course2 ?? 'UNKNOWN',
           name: row.course_title ?? row.subject_course ?? 'No title',
-          department: row.fcc_requirement_group ?? row.fcc_requirement ?? 'Unknown',
+          department: JSON.parse(row.fcc_requirement_groups) ?? JSON.parse(row.fcc_requirements) ?? [],
           professors: row.professors ?? [],
           // backend sometimes returns avg_rating / num_reviews (see ReviewPage mapping)
           overallRating: Number(row.avg_rating ?? 0),
@@ -50,7 +50,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
         setClasses(mapped);
 
         // derive departments
-        const depts = Array.from(new Set(mapped.map((c) => c.department))).filter(Boolean);
+        const depts = Array.from(new Set(mapped.map((c) => c.department).flat())).filter(Boolean);
         setDepartments(['all', ...depts]);
       } catch (err: any) {
         console.error(err);
@@ -66,10 +66,10 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
   const filteredClasses = classes.filter((classItem) => {
     const matchesSearch = 
       classItem.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      // classItem.professors.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      classItem.professors.some(str => str.toLowerCase().includes(searchQuery.toLowerCase())) ||
       classItem.code.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesDepartment = selectedDepartment === 'all' || classItem.department === selectedDepartment;
+    const matchesDepartment = selectedDepartment === 'all' || classItem.department.includes(selectedDepartment);
     
     return matchesSearch && matchesDepartment;
   });
@@ -169,7 +169,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
                     : classItem.professors.join(", ")}
                   </p>
                   <span className="inline-block px-2 py-0.5 text-xs bg-gray-200 text-gray-800 rounded">
-                    {classItem.department}
+                    {classItem.department.join(", ")}
                   </span>
                 </div>
 
