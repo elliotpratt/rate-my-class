@@ -61,8 +61,7 @@ app.get('/api/main', (req, res) => {
 // respond to requests from class review pages
 // receive course number
 // send back reviews for course
-app.get('/api/reviews', (req, res) => {
-    console.log("Here????")
+app.post('/api/reviews', (req, res) => {
     const class_id = req.body.id;
     // FIXME - send fcc group as well
     const class_title = db.prepare(

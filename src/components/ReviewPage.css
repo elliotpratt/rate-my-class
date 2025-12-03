@@ -29,6 +29,7 @@
 
 .back-button:hover {
   color: #1d4ed8;
+  background: none;
 }
 
 .review-page-link {
@@ -72,10 +73,10 @@
 }
 
 .course-code {
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  margin: 0 0 0.25rem 0;
-  color: #111827;
+  margin: 0 0 0.5rem 0;
+  color: #2563eb;
 }
 
 .course-name {

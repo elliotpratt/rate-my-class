@@ -213,7 +213,6 @@ function ReviewPage() {
         >
           ← Back to Class List
         </button>
-        <a href="#" className="review-page-link">Review Page</a>
       </div>
 
       <div className="review-page-container">
@@ -229,11 +228,6 @@ function ReviewPage() {
               
               {/* Professor/Department */}
               <p className="course-department">{classInfo.department}</p>
-              
-              {/* Description */}
-              <p className="course-description">
-                Fundamental concepts in biology including cell structure, genetics, and evolution
-              </p>
 
               {/* Overall Rating */}
               <div className="overall-rating-section">
@@ -264,8 +258,8 @@ function ReviewPage() {
                   <>
                     <RatingBar label="Difficulty" value={ratingBreakdown.difficulty} />
                     <RatingBar label="Learning" value={ratingBreakdown.learning} />
-                    <RatingBar label="Participate" value={ratingBreakdown.participate} />
-                    <RatingBar label="Work Load" value={ratingBreakdown.workload} />
+                    <RatingBar label="Participation" value={ratingBreakdown.participate} />
+                    <RatingBar label="Workload" value={ratingBreakdown.workload} />
                   </>
                 )}
               </div>
