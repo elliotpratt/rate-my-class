@@ -127,6 +127,11 @@ docker run --name nt-postgres -e POSTGRES_USER=myuser -e POSTGRES_PASSWORD=mypas
 ```
 Then set `PG_URI` accordingly and start backend.
 
+## 11) See db
+psql -d null_terminators -c "SELECT id, name, email, created_at FROM users;"
+
+## 12) Delete user
+psql -d null_terminators -c "DELETE FROM users WHERE email = 'test@example.com' RETURNING id, email;"
 ---
 
 Save this file for future reference. If any command fails, copy the exact error output and paste it into your issue or here for help.
