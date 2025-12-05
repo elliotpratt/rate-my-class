@@ -65,14 +65,28 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
     fetchClasses();
   }, []);
 
+  const formatProfs = (profs: string[]) => {
+    const profList = profs.map((v) => {
+      const arr = v.split(", ");
+      if (arr.length == 2) {
+        return `${arr[1]} ${arr[0]}`;
+      }
+      return arr[0];
+    });
+    const formattedProfs = profList.length > 3 
+      ? profList.slice(0, 3).join(", ") + ", ..." 
+      : profList.join(", ");
+    return formattedProfs;
+  };
+
   const filteredClasses = classes.filter((classItem) => {
-    const matchesSearch = 
+    const matchesSearch =
       classItem.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       classItem.professors.some(str => str.toLowerCase().includes(searchQuery.toLowerCase())) ||
       classItem.code.toLowerCase().includes(searchQuery.toLowerCase());
-    
+
     const matchesDepartment = selectedDepartment === 'all' || classItem.department.includes(selectedDepartment);
-    
+
     return matchesSearch && matchesDepartment;
   });
 
@@ -121,18 +135,17 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
 
       <div className="max-w-6xl mx-auto px-6 py-6">
         {/* Department Filters */}
-          <div className="mb-6">
+        <div className="mb-6">
           <h3 className="text-sm font-bold mb-3 text-black">Departments</h3>
           <div className="flex flex-wrap gap-2">
             {departments.map((dept) => (
               <button
                 key={dept}
                 onClick={() => setSelectedDepartment(dept)}
-                className={`dept-pill px-3 py-1.5 text-sm rounded transition-colors ${
-                  selectedDepartment === dept
-                    ? 'bg-black text-white'
-                    : 'bg-white text-black border border-gray-300 hover:bg-gray-50'
-                }`}
+                className={`dept-pill px-3 py-1.5 text-sm rounded transition-colors ${selectedDepartment === dept
+                  ? 'bg-black text-white'
+                  : 'bg-white text-black border border-gray-300 hover:bg-gray-50'
+                  }`}
               >
                 {dept === 'all' ? 'All Departments' : dept}
               </button>
@@ -145,7 +158,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
           {loading && (
             <div className="text-center py-12 text-gray-500">Loading classes...</div>
           )}
-          
+
           {error && (
             <div className="text-center py-12 text-red-500">Error: {error}</div>
           )}
@@ -168,10 +181,7 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
                   <h2 className="text-lg font-semibold text-blue-600 hover:underline mb-1">
                     {classItem.code} - {classItem.name}
                   </h2>
-                  <p className="text-sm text-gray-700 mb-2">{
-                    classItem.professors.length > 3 
-                    ? classItem.professors.slice(0, 3).join(", ") + ", ..." 
-                    : classItem.professors.join(", ")}
+                  <p className="text-sm text-gray-700 mb-2">{formatProfs(classItem.professors)}
                   </p>
                   <span className="inline-block px-2 py-0.5 text-xs bg-gray-200 text-gray-800 rounded">
                     {classItem.department.join(", ")}
