@@ -6,6 +6,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 // import ClassCard from './ClassCard';
 import { ClassItem } from '../types';
+import { useUser } from './UserContext';
 import './MainDashboard.css';
 
 interface MainDashboardProps {
@@ -15,6 +16,7 @@ interface MainDashboardProps {
 
 export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
   const navigate = useNavigate();
+  const { logout } = useUser();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDepartment, setSelectedDepartment] = useState<string>('all');
   const [showAddDialog, setShowAddDialog] = useState(false);
@@ -85,7 +87,10 @@ export function MainDashboard({ onSelectClass, onLogout }: MainDashboardProps) {
               variant="outline"
               onClick={() => {
                 if (onLogout) onLogout();
-                else navigate('/');
+                else {
+                  logout();
+                  navigate('/');
+                }
               }}
               className="whitespace-nowrap control-pill"
             >

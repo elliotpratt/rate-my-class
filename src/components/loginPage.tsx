@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useUser } from './UserContext';
 import "./login.css"; // we'll add a few lines there
 
 function LoginPage() {
@@ -7,6 +8,7 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
+  const { login } = useUser();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +24,7 @@ function LoginPage() {
         setError(data?.error || "Login failed");
         return;
       }
-      // TODO: persist auth token/session when added
+      login(data.user.name); // save user context
       navigate("/home");
     } catch (err) {
       console.error(err);

@@ -2,12 +2,14 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { Review } from '../types';
-import Asynch_Prof from './ProfSelector'
-import RatingSlider from './RatingSlider'
+import { useUser } from './UserContext';
+import Asynch_Prof from './ProfSelector';
+import RatingSlider from './RatingSlider';
 import "./form.css";
 
 function RatingForm() {
   const { courseID } = useParams();
+  const { user } = useUser();
   const navigate = useNavigate();
   const [overall, setOverall] = useState<string>("3.0");
   const [difficulty, setDifficulty] = useState<string>("3.0");
@@ -84,7 +86,7 @@ function RatingForm() {
     const rev: Review = {
       course: courseID ?? "",
       review: text,
-      name: "Anonymous Student",
+      name: user ?? "Anonymous Student",
       date: new Date(), // returns current date
       professor: prof ?? "",
       overall: overall,
