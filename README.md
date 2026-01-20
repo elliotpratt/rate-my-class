@@ -1,7 +1,7 @@
 # RateMyClass
 
 ## Demo
-The demo video can be found at this link: [RateMyClass](https://drive.google.com/file/d/1CopdO9MI1seqpOybTM0_eXE60sboBUtu/view?usp=drive_link)
+The demo video can be found at this link: [RateMyClass demo](https://drive.google.com/file/d/1CopdO9MI1seqpOybTM0_eXE60sboBUtu/view?usp=drive_link)
 
 ## Frontend
 Run `npm run dev` in the `frontend/` directory to start the frontend.
