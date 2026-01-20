@@ -1,4 +1,4 @@
-import "./reviewCard.css";
+import "./ReviewCard.css";
 import { Review } from '../types';
 
 function ReviewCard({ rev }: { rev: Review }) {

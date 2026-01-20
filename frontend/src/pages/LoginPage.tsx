@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useUser } from './UserContext';
-import "./login.css"; // we'll add a few lines there
+import { useUser } from '../components/UserContext';
+import "./LoginPage.css";
 
 function LoginPage() {
   const [email, setEmail] = useState("");

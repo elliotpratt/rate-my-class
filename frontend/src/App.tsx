@@ -1,8 +1,8 @@
-import LoginPage from './components/loginPage';
-import SignupPage from './components/SignupPage';
-import MainDashboard from './components/MainDashboard';
-import ReviewPage from './components/ReviewPage';
-import RatingForm from './components/RatingForm';
+import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/SignupPage';
+import MainDashboard from './pages/MainDashboard';
+import ReviewPage from './pages/ReviewPage';
+import RatingForm from './pages/RatingForm';
 import { UserProvider } from './components/UserContext'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 

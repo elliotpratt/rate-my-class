@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import ReviewCard from "./ReviewCard";
+import ReviewCard from "../components/ReviewCard";
 import { ClassItem, Review } from "../types";
-import Asynch_Prof from './ProfSelector';
-import './reviewPage.css';
+import Asynch_Prof from '../components/ProfSelector';
+import './ReviewPage.css';
 
 function ReviewPage() {
   const { courseID } = useParams();

@@ -2,10 +2,10 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { Review } from '../types';
-import { useUser } from './UserContext';
-import Asynch_Prof from './ProfSelector';
-import RatingSlider from './RatingSlider';
-import "./form.css";
+import { useUser } from '../components/UserContext';
+import Asynch_Prof from '../components/ProfSelector';
+import RatingSlider from '../components/RatingSlider';
+import "./RatingForm.css";
 
 function RatingForm() {
   const { courseID } = useParams();

@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Plus, LogOut, BookOpen } from 'lucide-react';
-import AddClassDialog from './AddClassDialogue';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
+import AddClassDialog from '../components/AddClassDialogue';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
 // import ClassCard from './ClassCard';
 import { ClassItem } from '../types';
-import { useUser } from './UserContext';
+import { useUser } from '../components/UserContext';
 import './MainDashboard.css';
 
 interface MainDashboardProps {

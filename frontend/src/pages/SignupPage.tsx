@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./login.css";
+import "./LoginPage.css";
 
 function SignupPage() {
   const [name, setName] = useState("");
