@@ -3,7 +3,7 @@ import SignupPage from './pages/SignupPage';
 import MainDashboard from './pages/MainDashboard';
 import ReviewPage from './pages/ReviewPage';
 import RatingForm from './pages/RatingForm';
-import { UserProvider } from './components/UserContext'
+import { UserProvider } from './components/UserContext';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 export default function App() {
